@@ -42,7 +42,7 @@
 
 [`garden-beam`](garden-beam/SKILL.md)이 요구사항, 시험, 작업 패키지, 구현, 검증을 잇는 진입 스킬이다. [플레이북](garden-beam/README.md)은 공용 원칙을 작업의 산출물, 근거, 승인 기준선과 조합한다.
 
-[모듈 산출물 연결 기준](garden-beam/docs/module-deliverables.md)은 공통 연결을 설명하고, [속도 신호 예제](garden-beam/examples/speed-signal/README.md)는 한 가지 전체 배치를 보여 준다. Git 인증, 저장소 원격, CI, 시험 실행기와 대상 환경은 설치 가능한 스킬이 아니라 외부 준비 사항이다.
+[모듈 산출물 연결 기준](skills/garden-beam/docs/module-deliverables.md)은 공통 연결을 설명한다. Git 인증, 저장소 원격, CI, 시험 실행기와 대상 환경은 설치 가능한 스킬이 아니라 외부 준비 사항이다.
 
 공용 원칙은 `skills/` 바로 아래의 각 디렉터리에 둔다. 도메인 패키지는 자체 `SKILL.md`를 진입점으로 사용한다.
 

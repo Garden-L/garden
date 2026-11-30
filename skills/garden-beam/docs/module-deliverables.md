@@ -25,4 +25,4 @@
 
 ## 예시 배치와 검사
 
-[속도 신호 예제](../examples/speed-signal/README.md)는 `docs/modules/<module>/`에 번호를 붙인 SRS, STS, 준비성, 구현, 검증 폴더를 사용한다. 이는 하나의 완성된 인계 예시이며, 실제 프로젝트에서는 동등한 위치를 써도 된다. 예제의 [커버리지 보고 도구](../scripts/report-module-coverage.py)는 기록된 연결에서 `completion-report.md`를 만들고, [구조 검사 도구](../scripts/validate-module-delivery.py)는 예제의 전체 파일 묶음과 ID를 검사한다. 이 검사는 요구사항의 의미나 타깃 동작을 증명하지 않는다. 실제 작업의 산출물과 확인 방법은 선택한 플레이북을 따른다.
+`docs/modules/<module>/`에 번호를 붙인 SRS, STS, 준비성, 구현, 검증 폴더를 사용한다. [커버리지 보고 도구](../scripts/report-module-coverage.py)는 기록된 연결에서 `completion-report.md`를 만들고, [구조 검사 도구](../scripts/validate-module-delivery.py)는 파일 묶음과 ID 연결을 검사한다. 이 검사는 요구사항의 의미나 타깃 동작을 증명하지 않는다. 실제 작업의 산출물과 확인 방법은 선택한 플레이북을 따른다.

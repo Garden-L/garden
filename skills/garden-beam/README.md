@@ -13,6 +13,4 @@
 - `agents/` — UI 메타데이터와 에이전트 지침
 - `docs/` — 패키지 구조와 운영 기록
 - `scripts/` — 재현 가능한 패키지 검사
-- `examples/` — 원본, SRS, STS, 작업, 커버리지, 검증이 포함된 실행 예제
-
-[모듈 산출물 연결 기준](docs/module-deliverables.md)은 공통 연결과 상태 의미를 설명합니다. [속도 신호 예제](examples/speed-signal/README.md)는 한 가지 전체 배치와 인계를 보여 줍니다.
+[모듈 산출물 연결 기준](docs/module-deliverables.md)은 공통 연결과 상태 의미를 설명합니다.

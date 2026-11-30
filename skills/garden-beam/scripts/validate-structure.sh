@@ -23,8 +23,7 @@ required_files=(
   "$package_dir/scripts/README.md"
   "$package_dir/scripts/validate-module-delivery.py"
   "$package_dir/scripts/report-module-coverage.py"
-  "$package_dir/examples/speed-signal/README.md"
-  "$repo_dir/skills/minimal-change/SKILL.md"
+  "$repo_dir/skills/architecting/SKILL.md"
   "$repo_dir/skills/work-decomposition/SKILL.md"
 )
 
