@@ -4,7 +4,8 @@
 
 ## 공용 스킬
 
-- [`architecting`](skills/architecting/SKILL.md) — 의도한 동작과 제약을 만족하는 가장 단순한 구조를 선택한다.
+- [`architecting`](skills/architecting/SKILL.md) — 변경 영향과 기존 구조를 확인하고 필요한 가장 작은 변경을 선택한다.
+- [`architecture-redesign`](skills/architecture-redesign/SKILL.md) — 책임 경계와 인터페이스를 함께 바꿔야 할 때 목표 구조를 설계한다.
 - [`specification`](skills/specification/SKILL.md) — 의무를 출처와 판단 조건에 연결한다.
 - [`writing-requirements-spec`](skills/writing-requirements-spec/SKILL.md) — 소프트웨어 요구사항 명세서를 일관된 문서로 작성한다.
 - [`writing-test-spec`](skills/writing-test-spec/SKILL.md) — 요구사항과 시험 사례, 기대 결과, 시험 공백을 연결한 STS를 작성한다.
@@ -19,8 +20,6 @@
 
 특정 판단이 필요할 때 아래 스킬을 사용한다. 작업 순서는 플레이북이 정한다.
 
-- [`minimal-change`](skills/minimal-change/SKILL.md) — 의도한 결과에 필요한 범위로 변경을 제한한다.
-- [`change-impact-check`](skills/change-impact-check/SKILL.md) — 코드 작성 전 구조와 영향받는 작업을 살핀다.
 - [`domain-model-first`](skills/domain-model-first/SKILL.md) — 로직 전에 핵심 데이터와 불변식을 정한다.
 - [`boundary-discipline`](skills/boundary-discipline/SKILL.md) — 외부 입력을 시스템 경계에서 검증하고 변환한다.
 - [`root-cause-first`](skills/root-cause-first/SKILL.md) — 결함의 원인을 추적한 뒤 수정한다.
@@ -59,14 +58,14 @@
 
 공용 스킬 하나는 재사용 가능한 판단 하나를 맡는다. 제목과 본문에는 그 원칙의 적용 조건과 필요한 판단 규칙만 둔다. 프로젝트 표준, 산출물 경로, 작업 게이트, 도구를 끌어오지 않는다.
 
-플레이북이 원칙을 선택한다. 공용 원칙은 플레이북을 이름으로 지시하거나 다음 작업 흐름을 결정하지 않는다. 예를 들어 `minimal-change`는 의도한 결과에 필요한 변경을 고르는 원칙만 다루고, 작업의 파일 범위나 기준선 변경 절차는 다루지 않는다.
+플레이북이 원칙을 선택한다. 공용 원칙은 플레이북을 이름으로 지시하거나 다음 작업 흐름을 결정하지 않는다. 예를 들어 `architecting`은 변경 영향을 확인하고 필요한 변경을 고르며, 작업의 파일 범위나 기준선 변경 절차는 다루지 않는다.
 
-설명란에는 **구체적인 행동과 구별되는 적용 조건**을 적는다. 비슷한 스킬과 구분할 단서는 포함하되 작업 단계와 인계 규칙은 플레이북에 둔다. 예를 들어 `architecting`은 구조 변경 전에 모듈·타입·시그니처·인터페이스 경계를 스케치하라고 안내하고, 코딩부터 하면 잘못된 구조가 굳어질 수 있는 작업에서 사용하도록 설명한다.
+설명란에는 **구체적인 행동과 구별되는 적용 조건**을 적는다. 비슷한 스킬과 구분할 단서는 포함하되 작업 단계와 인계 규칙은 플레이북에 둔다. 예를 들어 `architecting`은 코드 변경 전 기존 구조와 영향을 확인하고, 책임 경계를 재설계해야 할 때 `architecture-redesign`으로 연결한다.
 
 ### 작업별 플레이북
 
 `garden-beam/` 같은 플레이북 패키지는 공용 원칙을 구체적인 작업에 적용한다. 플레이북은 산출물, 경계, 순서, 근거, 결정 게이트를 정한다. 공용 원칙의 본문을 복사하지 않고 필요한 지점에서 호출한다.
 
-코드 변경에서는 피처·버그 수정·리팩터링 플레이북이 `minimal-change`를 승인된 `WORK` 패키지에 연결한다. 파일과 수용 기준으로 범위를 정하고 추적성 및 기준선 변경을 다루는 규칙은 플레이북에 둔다.
+코드 변경에서는 피처·버그 수정·리팩터링 플레이북이 `architecting`의 변경 범위 판단을 승인된 `WORK` 패키지에 연결한다. 파일과 수용 기준으로 범위를 정하고 추적성 및 기준선 변경을 다루는 규칙은 플레이북에 둔다.
 
 스킬을 만들 때는 [`skill-design`](skills/skill-design/SKILL.md)으로 기존 책임과 배치 범위를 확인한다. 다른 프로젝트에서 실제로 재사용된 근거 없이 일반화하지 않는다. 저장소 공통 규칙은 [스킬 작성 원칙](docs/skill-authoring-principles.md)을 따른다.
