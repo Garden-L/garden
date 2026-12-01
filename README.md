@@ -20,7 +20,7 @@
 
 특정 판단이 필요할 때 아래 스킬을 사용한다. 작업 순서는 플레이북이 정한다.
 
-- [`domain-model-first`](skills/domain-model-first/SKILL.md) — 로직 전에 핵심 데이터와 불변식을 정한다.
+- [`principle-foundations`](skills/principle-foundations/SKILL.md) — 행동에서 출발해 데이터의 소유권과 이를 지탱할 구조를 정한다.
 - [`boundary-discipline`](skills/boundary-discipline/SKILL.md) — 외부 입력을 시스템 경계에서 검증하고 변환한다.
 - [`root-cause-first`](skills/root-cause-first/SKILL.md) — 결함의 원인을 추적한 뒤 수정한다.
 - [`behavior-focused-tests`](skills/behavior-focused-tests/SKILL.md) — 내부 구조보다 관찰 가능한 동작을 시험한다.
