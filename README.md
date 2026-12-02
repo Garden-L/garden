@@ -10,10 +10,9 @@
 - [`writing-requirements-spec`](skills/writing-requirements-spec/SKILL.md) — 소프트웨어 요구사항 명세서를 일관된 문서로 작성한다.
 - [`writing-test-spec`](skills/writing-test-spec/SKILL.md) — 요구사항과 시험 사례, 기대 결과, 시험 공백을 연결한 STS를 작성한다.
 - [`review`](skills/review/SKILL.md) — 실제 결과를 의도와 적용 기준에 비춰 판단한다.
-- [`work-decomposition`](skills/work-decomposition/SKILL.md) — 의존성, 책임, 확인 방법에 따라 작업 분할을 결정한다.
+- [`compartmentalization`](skills/compartmentalization/SKILL.md) — 큰 목표를 달성 가능한 작업으로 나누고 결과를 다시 통합한다.
 - [`verification`](skills/verification/SKILL.md) — 명시된 조건에서 실제 결과와 기대 결과를 비교한다.
 - [`decision`](skills/decision/SKILL.md) — 선택지를 비교하고 근거 있는 결론을 권고한다.
-- [`workflow-design`](skills/workflow-design/SKILL.md) — 단계 사이에 확인 가능한 결과와 인계를 둔다.
 - [`skill-design`](skills/skill-design/SKILL.md) — 스킬의 이름, 범위, 적용 조건을 정한다.
 
 ## 작은 엔지니어링 원칙

@@ -24,7 +24,7 @@ required_files=(
   "$package_dir/scripts/validate-module-delivery.py"
   "$package_dir/scripts/report-module-coverage.py"
   "$repo_dir/skills/architecting/SKILL.md"
-  "$repo_dir/skills/work-decomposition/SKILL.md"
+  "$repo_dir/skills/compartmentalization/SKILL.md"
 )
 
 for file in "${required_files[@]}"; do
