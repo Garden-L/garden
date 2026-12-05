@@ -13,3 +13,12 @@
 [submodule "skills/wondelai-skills"]
 	path = skills/wondelai-skills
 	url = https://github.com/wondelai/skills.git
+[submodule "skills/trailofbits-skills"]
+	path = skills/trailofbits-skills
+	url = https://github.com/trailofbits/skills.git
+[submodule "skills/document-specialist-skill"]
+	path = skills/document-specialist-skill
+	url = https://github.com/SpillwaveSolutions/document-specialist-skill.git
+[submodule "skills/agentic-sdlc-kit"]
+	path = skills/agentic-sdlc-kit
+	url = https://github.com/zeeshanhanif/agentic-sdlc-kit.git

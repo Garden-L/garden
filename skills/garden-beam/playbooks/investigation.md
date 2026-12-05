@@ -1,0 +1,30 @@
+# Investigation
+
+**조사만 한다. 코드는 수정하지 않는다.** 사실 확인, 원인 규명, 구조·영향 범위 파악, 선택지 비교가 목적이며, 실제 수정이 필요하면 조사를 마친 뒤 `bug-fix`, `feature`, `refactoring` 중 하나로 넘긴다.
+
+## 1. 조사 범위와 질문 확정
+
+- 사용자가 답을 얻고자 하는 구체적 질문(원인, 동작 흐름, 변경 영향 범위, 위험도)과 대상 모듈·심볼을 먼저 좁힌다.
+- 변경 이력이 관련 있으면 `git log` / `git blame`으로 최근 맥락을 먼저 확인한다.
+
+## 2. 읽기 전용 탐색 및 근거 수집
+
+대상 성격에 맞는 서브모듈 스킬만 선택해 읽는다.
+
+- **낯선 코드·아키텍처·가정 파악:** [audit-context-building](../../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)으로 함수·모듈별 가정, 보장, 외부 의존성을 매핑한다.
+- **장애·회귀·성능 원인 추적:** [diagnosing-bugs](../../mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md)를 따라 재현 신호와 런타임 근거로 가설을 좁힌다(비밀값·인증 정보는 마스킹한다).
+- **구조적 병목·기술 부채 조사:** [improve-codebase-architecture](../../mattpocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md)와 [detect-code-smells](../../refactoring-skills/skills/detect-code-smells/SKILL.md)로 얕은 모듈·스멜·결합도를 식별한다.
+
+## 3. 사실·추론 구분 및 다음 단계 제안
+
+- **관측된 사실(파일 경로, 라인, 실행 출력)**과 **추론·가설**을 분명히 구분해 적는다. 확인하지 않은 동작을 사실처럼 적지 않는다.
+- 조사가 끝나면 바로 실행 가능한 다음 선택지(예: `bug-fix`로 수정, `refactoring`으로 구조 개선, 또는 현상 유지)와 각 선택의 영향 범위를 제시한다.
+
+---
+
+**Reply:**
+- 조사 질문에 대한 결론 요약
+- 확인된 사실과 근거 (파일·라인·실행 출력)
+- 남아 있는 미확인 사항 또는 가설
+- 권장 다음 단계 (`bug-fix` / `refactoring` / `feature` 등)
+- 실제로 읽고 적용한 서브모듈 스킬 목록

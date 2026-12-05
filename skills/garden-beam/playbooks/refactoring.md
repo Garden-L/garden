@@ -13,6 +13,7 @@
 구조를 한 줄이라도 바꾸기 전에 영향 받는 하위 시스템의 동작을 추적하고 현재 동작을 고정한다.
 
 - 기존 테스트가 없거나 변경 지점이 보호되지 않으면 [working-with-legacy-code](../../wondelai-skills/working-with-legacy-code/SKILL.md)를 읽어 Seam과 최소 침습 의존성 분리 지점을 찾고, Characterization Test(또는 스냅샷·동치성 하네스)를 먼저 작성한다.
+- 낯설고 복잡한 코드의 암묵적 가정·보장을 먼저 매핑해야 하면 [audit-context-building](../../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)을 참고한다.
 - 테스트 품질·테스트 더블 선택이 필요하면 [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)를 참고한다.
 - 타입 체크와 린트는 동작 고정 핀이 아니다. 실제 실행 가능한 테스트로 핀을 세운다.
 
@@ -69,11 +70,12 @@
 "컴파일된다" 또는 "문제없어 보인다"는 증거가 아니다.
 
 - [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트를 따른다: 검증 명령을 최신 상태에서 전체 실행하고, 종료 코드와 전체 출력을 직접 읽은 뒤에만 통과를 주장한다.
-- 큰 구조 재편이라면 기존 입력/출력 대조, 기록된 베이스라인 재생, 또는 실제 실행 경로의 스모크 테스트로 동치성을 확인한다.
+- 큰 구조 재편이라면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md)(Oracle `new(x) == reference(x)` / Invariant 검증)이나 기록된 베이스라인 재생, 실제 실행 경로의 스모크 테스트로 동치성을 확인한다.
 
 ## 7. 유지 가치 및 품질 확인
 
 - [review-solid-clean-code](../../refactoring-skills/skills/review-solid-clean-code/SKILL.md)와 [clean-code](../../wondelai-skills/clean-code/SKILL.md)를 기준으로 SOLID·단순성·독자 부하(reader load)를 점검한다.
+- 보안·회귀 영향 범위가 큰 변경이라면 [differential-review](../../trailofbits-skills/plugins/differential-review/skills/differential-review/SKILL.md)로 diff 위험도를 추가 점검한다.
 - 핵심 지표는 **코드를 읽는 사람의 인지 부하가 실제로 줄었는가**다. diff가 독자 부하를 줄이지 못했거나 불필요한 간접 계층만 늘렸다면 되돌린다.
 
 ## 8. 커밋·리베이스 및 브랜치 마무리

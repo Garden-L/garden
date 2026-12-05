@@ -13,7 +13,11 @@ required_files=(
   "$package_dir/SKILL.md"
   "$package_dir/worker.md"
   "$package_dir/agents/openai.yaml"
+  "$package_dir/playbooks/bug-fix.md"
+  "$package_dir/playbooks/feature.md"
+  "$package_dir/playbooks/investigation.md"
   "$package_dir/playbooks/refactoring.md"
+  "$package_dir/playbooks/specification-artifacts.md"
 )
 
 for file in "${required_files[@]}"; do

@@ -1,5 +1,7 @@
 # Garden Beam
 
+`garden-beam`은 [기능 개발 플레이북](skills/garden-beam/playbooks/feature.md)과 [리팩토링 플레이북](skills/garden-beam/playbooks/refactoring.md)을 제공한다. 기능 개발 플레이북은 pstack의 Feature 흐름을 바탕으로 로컬 서브모듈 스킬과 필요 시 외부 스킬을 선택해 사용한다.
+
 ## 참조 스킬 업데이트
 
 ```bash
