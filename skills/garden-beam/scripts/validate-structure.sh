@@ -5,43 +5,46 @@ package_dir="$(cd "$(dirname "$0")/.." && pwd -P)"
 repo_dir="$(cd "$package_dir/../.." && pwd -P)"
 
 if [[ -d "$package_dir/skills" ]]; then
-  echo "패키지 안에 skills/ 디렉터리를 두지 않는다" >&2
+  echo "오류: garden-beam 안에 skills/ 디렉터리를 두지 않는다 (서브모듈 스킬만 참조)" >&2
   exit 1
 fi
 
 required_files=(
   "$package_dir/SKILL.md"
-  "$package_dir/README.md"
-  "$package_dir/agents/README.md"
+  "$package_dir/worker.md"
   "$package_dir/agents/openai.yaml"
-  "$package_dir/docs/architecture.md"
-  "$package_dir/docs/module-deliverables.md"
-  "$package_dir/playbooks/specification-artifacts.md"
-  "$package_dir/playbooks/feature.md"
-  "$package_dir/playbooks/bug-fix.md"
   "$package_dir/playbooks/refactoring.md"
-  "$package_dir/scripts/README.md"
-  "$package_dir/scripts/validate-module-delivery.py"
-  "$package_dir/scripts/report-module-coverage.py"
-  "$repo_dir/skills/architecting/SKILL.md"
-  "$repo_dir/skills/compartmentalization/SKILL.md"
 )
 
 for file in "${required_files[@]}"; do
   test -f "$file" || { echo "누락: ${file#$repo_dir/}" >&2; exit 1; }
 done
 
-for playbook in "$package_dir"/playbooks/*.md; do
-  playbook_name="${playbook##*/}"
-  case "$playbook_name" in
-    specification-artifacts.md|feature.md|bug-fix.md|refactoring.md) ;;
-    *) echo "예상하지 못한 플레이북: $playbook_name" >&2; exit 1 ;;
-  esac
+for file in "$package_dir/SKILL.md" "$package_dir"/playbooks/*.md; do
+  test -f "$file" || continue
+  sed -n '1,10p' "$file" | grep -Eq '^(name:|# )' || {
+    echo "읽을 수 있는 제목 없음: ${file#$repo_dir/}" >&2
+    exit 1
+  }
 done
 
-for file in "$package_dir/SKILL.md" "$package_dir"/playbooks/*.md "$repo_dir"/skills/*/SKILL.md; do
-  test -f "$file" || { echo "스킬/플레이북 파일 누락: ${file#$repo_dir/}" >&2; exit 1; }
-  sed -n '1,8p' "$file" | rg -q '^name:|^# ' || { echo "읽을 수 있는 제목 없음: ${file#$repo_dir/}" >&2; exit 1; }
+# Verify every ../<submodule>/.../SKILL.md reference in SKILL.md and playbooks/*.md exists
+broken=0
+for doc in "$package_dir/SKILL.md" "$package_dir"/playbooks/*.md; do
+  doc_dir="$(cd "$(dirname "$doc")" && pwd -P)"
+  while IFS= read -r rel_path; do
+    [[ -n "$rel_path" ]] || continue
+    [[ "$rel_path" == *"<"* ]] && continue
+    target="$doc_dir/$rel_path"
+    if [[ ! -f "$target" ]]; then
+      echo "깨진 서브모듈 스킬 경로 (${doc#$repo_dir/}): $rel_path" >&2
+      broken=$((broken + 1))
+    fi
+  done < <(grep -Eo '(\.\./)+[a-zA-Z0-9._/-]+/SKILL\.md' "$doc" | sort -u || true)
 done
 
-echo "garden-beam 패키지 구조: 정상"
+if (( broken > 0 )); then
+  exit 1
+fi
+
+echo "garden-beam 패키지 구조 및 서브모듈 스킬 경로 검증: 정상"

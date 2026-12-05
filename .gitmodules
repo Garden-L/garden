@@ -1,0 +1,15 @@
+[submodule "skills/refactoring-skills"]
+	path = skills/refactoring-skills
+	url = https://github.com/Garden-L/refactoring-skills.git
+[submodule "skills/superpowers"]
+	path = skills/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule "skills/mattpocock-skills"]
+	path = skills/mattpocock-skills
+	url = https://github.com/mattpocock/skills.git
+[submodule "skills/addyosmani-agent-skills"]
+	path = skills/addyosmani-agent-skills
+	url = https://github.com/addyosmani/agent-skills.git
+[submodule "skills/wondelai-skills"]
+	path = skills/wondelai-skills
+	url = https://github.com/wondelai/skills.git
