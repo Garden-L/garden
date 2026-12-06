@@ -1,0 +1,205 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/.jira"
+
+usage() {
+  cat <<'EOF'
+Usage:
+  jira-run.sh --list
+  jira-run.sh --add <instance-name> [--auth-type <basic|bearer>] [--template] [--force]
+  jira-run.sh <instance-name> <jira-args...>
+
+Options:
+  --list                     등록된 Jira 설정 파일 목록, 서버 URL, .env 존재 여부 확인
+  --add <instance-name>      새 Jira 인스턴스 설정(.yml)과 토큰(.env) 추가
+  --auth-type <basic|bearer> 인증 방식 지정 (Cloud/ID+PW: basic, 사내 PAT: bearer)
+  --template                 jira init 대신 빈 템플릿 YAML 파일 생성 (--add와 함께 사용)
+  --force                    기존 설정 파일(.yml, .env) 덮어쓰기 허용 (--add와 함께 사용)
+  -h, --help                 도움말 출력
+
+Examples:
+  jira-run.sh --add rnd --auth-type bearer
+  jira-run.sh --list
+  jira-run.sh rnd me
+  jira-run.sh rnd issue list --plain
+EOF
+}
+
+validate_instance_name() {
+  local name="$1"
+  if [[ ! "$name" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+    echo "오류: 인스턴스 이름은 영문·숫자·._- 만 사용할 수 있습니다: $name" >&2
+    exit 1
+  fi
+}
+
+list_configs() {
+  if [[ ! -d "$config_dir" ]]; then
+    echo "등록된 설정 디렉터리가 없습니다: $config_dir"
+    exit 0
+  fi
+
+  local found=0
+  for file in "$config_dir"/*.yml "$config_dir"/.config.yml; do
+    [[ -f "$file" ]] || continue
+    found=1
+    local server env_file has_env
+    server="$(grep -E '^server:' "$file" 2>/dev/null | head -n 1 | sed 's/^server:[[:space:]]*//' || true)"
+    env_file="${file%.yml}.env"
+    has_env="env:없음"
+    [[ -f "$env_file" ]] && has_env="env:있음"
+    printf '%s\t%s\t%s\n' "$file" "${server:-<server 미설정>}" "$has_env"
+  done
+
+  if (( found == 0 )); then
+    echo "등록된 Jira 설정 파일이 없습니다: $config_dir"
+  fi
+}
+
+add_config() {
+  local instance_name="${1:-}"
+  [[ -n "$instance_name" ]] || { echo "오류: --add 뒤에 <instance-name>을 지정하세요." >&2; usage >&2; exit 1; }
+  shift
+  validate_instance_name "$instance_name"
+
+  local auth_type="" use_template=0 force=0
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --auth-type)
+        shift
+        auth_type="${1:-}"
+        [[ "$auth_type" == "basic" || "$auth_type" == "bearer" ]] || {
+          echo "오류: --auth-type은 basic 또는 bearer여야 합니다: $auth_type" >&2
+          exit 1
+        }
+        shift
+        ;;
+      --template) use_template=1; shift ;;
+      --force) force=1; shift ;;
+      -h|--help) usage; exit 0 ;;
+      *) echo "알 수 없는 옵션: $1" >&2; usage >&2; exit 1 ;;
+    esac
+  done
+
+  mkdir -p "$config_dir"
+  chmod 700 "$config_dir"
+
+  local target_file="$config_dir/${instance_name}.yml"
+  local env_file="$config_dir/${instance_name}.env"
+
+  if [[ ( -f "$target_file" || -f "$env_file" ) && "$force" -ne 1 ]]; then
+    echo "오류: 이미 설정 파일이 존재합니다 ($target_file 또는 $env_file). 덮어쓰려면 --force를 사용하세요." >&2
+    exit 1
+  fi
+
+  if [[ -z "$auth_type" ]]; then
+    if [[ -t 0 ]]; then
+      read -rp "인증 방식을 선택하세요 [1: basic (Cloud/ID+PW), 2: bearer (사내 PAT)] (기본 1): " auth_choice
+      case "${auth_choice:-1}" in
+        2|bearer) auth_type="bearer" ;;
+        *) auth_type="basic" ;;
+      esac
+    else
+      auth_type="basic"
+    fi
+  fi
+
+  local token="${JIRA_API_TOKEN:-}"
+  if [[ -z "$token" && -t 0 ]]; then
+    read -rsp "Jira API 토큰(또는 PAT/비밀번호)을 입력하세요 (입력 내용은 표시되지 않음): " token
+    echo
+  fi
+
+  if [[ -z "$token" && "$use_template" -ne 1 ]]; then
+    echo "오류: 토큰이 비어 있습니다. JIRA_API_TOKEN을 export하거나 대화형 터미널에서 입력하세요." >&2
+    exit 1
+  fi
+
+  if [[ -n "$token" ]]; then
+    printf 'JIRA_API_TOKEN=%q\nJIRA_AUTH_TYPE=%q\n' "$token" "$auth_type" > "$env_file"
+    chmod 600 "$env_file"
+    echo "인스턴스 토큰 파일을 생성했습니다: $env_file"
+  fi
+
+  if (( use_template == 1 )); then
+    cat > "$target_file" <<'EOF'
+installation: Local
+server: https://jira.example.com
+login: your-id-or-email
+project:
+  key: PROJ
+  type: classic
+EOF
+    chmod 600 "$target_file"
+    echo "템플릿 설정 파일을 생성했습니다: $target_file"
+  else
+    if ! command -v jira >/dev/null 2>&1; then
+      echo "오류: jira 명령을 찾을 수 없습니다. jira-cli를 먼저 설치하거나 --template 옵션을 사용하세요." >&2
+      exit 1
+    fi
+    JIRA_CONFIG_FILE="$target_file" JIRA_API_TOKEN="$token" JIRA_AUTH_TYPE="$auth_type" jira init
+    [[ -f "$target_file" ]] && chmod 600 "$target_file"
+    echo "Jira 설정 파일을 생성했습니다: $target_file"
+  fi
+
+  local self_path
+  self_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
+  echo "실행 예시:"
+  echo "  $self_path $instance_name me"
+  echo "  $self_path $instance_name issue list --plain"
+}
+
+if [[ $# -eq 0 ]]; then
+  usage >&2
+  exit 1
+fi
+
+case "${1:-}" in
+  -h|--help)
+    usage
+    exit 0
+    ;;
+  --list)
+    list_configs
+    exit 0
+    ;;
+  --add)
+    shift
+    add_config "$@"
+    exit 0
+    ;;
+esac
+
+if [[ $# -lt 2 ]]; then
+  usage >&2
+  exit 1
+fi
+
+instance_name="$1"
+shift
+validate_instance_name "$instance_name"
+
+config_file="$config_dir/${instance_name}.yml"
+env_file="$config_dir/${instance_name}.env"
+
+if [[ ! -f "$config_file" ]]; then
+  echo "오류: Jira 설정 파일이 없습니다: $config_file" >&2
+  echo "jira-run.sh --list 로 등록된 인스턴스를 확인하거나 --add로 추가하세요." >&2
+  exit 1
+fi
+
+if [[ -f "$env_file" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$env_file"
+  set +a
+fi
+
+if ! command -v jira >/dev/null 2>&1; then
+  echo "오류: jira 명령을 찾을 수 없습니다." >&2
+  exit 1
+fi
+
+export JIRA_CONFIG_FILE="$config_file"
+exec jira "$@"

@@ -22,3 +22,6 @@
 [submodule "skills/agentic-sdlc-kit"]
 	path = skills/agentic-sdlc-kit
 	url = https://github.com/zeeshanhanif/agentic-sdlc-kit.git
+[submodule "skills/awesome-copilot-agents"]
+	path = skills/awesome-copilot-agents
+	url = https://github.com/Code-and-Sorts/awesome-copilot-agents.git
