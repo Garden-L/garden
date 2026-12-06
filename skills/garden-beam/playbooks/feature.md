@@ -1,6 +1,6 @@
 # Feature
 
-**설계를 소유하라. 계획하고, 검토하고, 증명하라.** 신규 동작을 추가하는 작업으로, 구조만 바꾸는 `refactoring`이나 결함을 고치는 `bug-fix`와 다르다.
+**설계를 책임져라. 계획하고, 검토하고, 증명하라.** 신규 동작을 추가하는 작업으로, 구조만 바꾸는 `refactoring`이나 결함을 고치는 `bug-fix`와 다르다.
 
 ## 1. 요구사항·범위 명세
 
@@ -49,7 +49,7 @@
 
 기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증한다.
 
-- [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트를 따라 최신 명령 실행 출력과 종료 코드를 직접 확인한 뒤에만 완료를 주장한다.
+- [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트를 따라 최신 명령 실행 출력과 종료 코드를 직접 확인하고, 실행 로그·캡처를 `evidence/`에 저장한 뒤에만 완료를 주장한다.
 - 파서·직렬화·정규화·불변식처럼 입력 도메인 전체 검증이 유리하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md)을 함께 사용한다.
 - 불충분한 표면("컴파일됨", 모의 데이터만 통과 등)은 통과로 취급하지 않는다.
 
@@ -69,6 +69,6 @@
 **Reply:**
 - 구현한 기능과 변경된 파일/구조
 - 설계 선택과 대안 비교 (필요 시 표)
-- 처리량 체크포인트 요약 및 미결 결정
-- 실제 실행한 검증 표면과 테스트·명령 결과 근거
+- 작업 분할 체크포인트 요약 및 미결 결정
+- 실제 실행한 검증 표면과 저장된 실행 증거(`evidence/`) 파일 경로
 - 실제로 읽고 적용한 서브모듈 스킬 목록과 그로 인해 달라진 선택

@@ -1,6 +1,6 @@
 # Specification Artifacts (SRS / STS)
 
-**출처와 추적성을 소유하라. 구현으로 빈 곳을 메우지 않는다.** 최종 검토와 산출물 품질에 대한 책임은 주 담당자에게 있다.
+**출처와 추적성을 끝까지 책임져라. 구현으로 빈 곳을 메우지 않는다.** 최종 검토와 산출물 품질에 대한 책임은 주 담당자에게 있다.
 
 ## 1. 원본·범위·기존 산출물 확인
 
@@ -20,11 +20,11 @@
 
 ## 3. 시험 명세서(STS) 작성
 
-- [acceptance-verification](../../agentic-sdlc-kit/skills/acceptance-verification/SKILL.md)과 [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)(불변식·도메인 전체 검증이 필요하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md))을 참고해 요구사항별 관찰 가능한 합격 조건과 시험 사례를 작성한다.
+- [acceptance-verification](../../agentic-sdlc-kit/skills/acceptance-verification/SKILL.md)과 [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)(불변식·도메인 전체 검증이 필요하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md))을 참고해 요구사항별 관찰 가능한 통과 기준과 시험 사례를 작성한다.
 - **필수 규율:**
-  - 요구사항마다 합격 여부를 따로 판정할 수 있도록 시험 사례와 요구사항 ID를 연결한다.
+  - 요구사항마다 통과(Pass/Fail) 여부를 따로 판정할 수 있도록 시험 사례와 요구사항 ID를 연결한다.
   - 사례마다 사전 준비, 입력/동작, 순서, 관찰 지점, 기대 결과를 재현 가능하게 적는다.
-  - 요구사항이 충돌하거나 기대 결과가 정해지지 않아 합격 조건을 세울 수 없는 부분은 **시험 공백**으로 표시한다(임의로 기대 결과를 지어내지 않는다).
+  - 요구사항이 충돌하거나 기대 결과가 정해지지 않아 통과 기준을 세울 수 없는 부분은 **시험 공백**으로 표시한다(임의로 기대 결과를 지어내지 않는다).
   - 작성한 시험 사례는 계획이며, **실제 실행 결과로 제시하지 않는다.**
 
 ## 4. 상호 검증 및 완료 조건 보고

@@ -51,4 +51,19 @@ if (( broken > 0 )); then
   exit 1
 fi
 
+# Verify SKILL.md ## Playbooks entries match playbooks/*.md 1:1 without duplicates
+listed_playbooks="$(sed -n '/^## Playbooks$/,$p' "$package_dir/SKILL.md" | grep -Eo 'playbooks/[a-zA-Z0-9._-]+\.md' | sed 's|^playbooks/||' | sort)"
+actual_playbooks="$(find "$package_dir/playbooks" -maxdepth 1 -type f -name '*.md' -exec basename {} \; | sort)"
+
+if [[ -n "$(printf '%s\n' "$listed_playbooks" | uniq -d)" ]]; then
+  echo "오류: SKILL.md ## Playbooks에 중복된 플레이북이 있습니다" >&2
+  exit 1
+fi
+
+if [[ "$listed_playbooks" != "$actual_playbooks" ]]; then
+  echo "오류: SKILL.md ## Playbooks 목록과 playbooks/*.md 파일이 일치하지 않습니다" >&2
+  diff -u <(printf '%s\n' "$listed_playbooks") <(printf '%s\n' "$actual_playbooks") >&2 || true
+  exit 1
+fi
+
 echo "garden-beam 패키지 구조 및 서브모듈 스킬 경로 검증: 정상"

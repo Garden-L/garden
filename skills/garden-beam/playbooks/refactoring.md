@@ -1,6 +1,6 @@
 # Refactoring
 
-**계약을 소유하라. 구조는 바뀐다. 동작은 바뀌지 않는다.** 동작을 추가하는 기능 개발이나 동작을 고치는 버그 수정과 다르다.
+**기존 동작 계약을 지켜라. 구조는 바뀐다. 동작은 바뀌지 않는다.** 동작을 추가하는 기능 개발이나 동작을 고치는 버그 수정과 다르다.
 
 정리 과정에서 빠진 기능이나 실제 버그를 발견하면 분리해서 기록하고, 먼저 고정된 계약 위에서 구조 변경만 완료한다.
 
@@ -15,7 +15,7 @@
 - 기존 테스트가 없거나 변경 지점이 보호되지 않으면 [working-with-legacy-code](../../wondelai-skills/working-with-legacy-code/SKILL.md)를 읽어 Seam과 최소 침습 의존성 분리 지점을 찾고, Characterization Test(또는 스냅샷·동치성 하네스)를 먼저 작성한다.
 - 낯설고 복잡한 코드의 암묵적 가정·보장을 먼저 매핑해야 하면 [audit-context-building](../../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)을 참고한다.
 - 테스트 품질·테스트 더블 선택이 필요하면 [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)를 참고한다.
-- 타입 체크와 린트는 동작 고정 핀이 아니다. 실제 실행 가능한 테스트로 핀을 세운다.
+- 타입 체크와 린트는 동작 고정 기준이 아니다. 실제 실행 가능한 동작 고정 테스트(특성화 테스트)로 안전망을 세운다.
 
 ## 2. 스멜·결함 구조 진단
 
@@ -51,7 +51,7 @@
 
 ## 5. 작은 동작 보존 단계로 이동
 
-[refactoring-decision-matrix](../../refactoring-skills/skills/refactoring-decision-matrix/SKILL.md)와 [refactoring-patterns](../../wondelai-skills/refactoring-patterns/SKILL.md)를 기준으로 한 번에 한 가지 변환만 적용하고, 매 단계마다 핀 테스트를 초록으로 유지한다. 빨간불이 켜지면 디버깅으로 끌지 말고 직전 초록 상태로 되돌린 뒤 더 작은 단계로 나눈다.
+[refactoring-decision-matrix](../../refactoring-skills/skills/refactoring-decision-matrix/SKILL.md)와 [refactoring-patterns](../../wondelai-skills/refactoring-patterns/SKILL.md)를 기준으로 한 번에 한 가지 변환만 적용하고, 매 단계마다 동작 고정 테스트를 통과 상태로 유지한다. 테스트가 실패하면 디버깅으로 끌지 말고 직전 통과 상태로 되돌린 뒤 더 작은 단계로 나눈다.
 
 - **기법 스킬은 진단된 스멜에 맞는 것만 선택적으로 읽는다:**
   - 긴 메서드·중복·죽은 코드 → [refactor-composing-methods](../../refactoring-skills/skills/refactor-composing-methods/SKILL.md)
@@ -69,20 +69,20 @@
 
 "컴파일된다" 또는 "문제없어 보인다"는 증거가 아니다.
 
-- [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트를 따른다: 검증 명령을 최신 상태에서 전체 실행하고, 종료 코드와 전체 출력을 직접 읽은 뒤에만 통과를 주장한다.
+- [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트를 따른다: 검증 명령을 최신 상태에서 전체 실행하고, 종료 코드와 전체 출력을 직접 확인한 뒤 `evidence/`에 로그·캡처를 저장하고 나서야 통과를 주장한다.
 - 큰 구조 재편이라면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md)(Oracle `new(x) == reference(x)` / Invariant 검증)이나 기록된 베이스라인 재생, 실제 실행 경로의 스모크 테스트로 동치성을 확인한다.
 
 ## 7. 유지 가치 및 품질 확인
 
-- [review-solid-clean-code](../../refactoring-skills/skills/review-solid-clean-code/SKILL.md)와 [clean-code](../../wondelai-skills/clean-code/SKILL.md)를 기준으로 SOLID·단순성·독자 부하(reader load)를 점검한다.
+- [review-solid-clean-code](../../refactoring-skills/skills/review-solid-clean-code/SKILL.md)와 [clean-code](../../wondelai-skills/clean-code/SKILL.md)를 기준으로 SOLID·단순성·읽는 사람의 인지 부하를 점검한다.
 - 보안·회귀 영향 범위가 큰 변경이라면 [differential-review](../../trailofbits-skills/plugins/differential-review/skills/differential-review/SKILL.md)로 diff 위험도를 추가 점검한다.
-- 핵심 지표는 **코드를 읽는 사람의 인지 부하가 실제로 줄었는가**다. diff가 독자 부하를 줄이지 못했거나 불필요한 간접 계층만 늘렸다면 되돌린다.
+- 핵심 지표는 **코드를 읽는 사람의 인지 부하가 실제로 줄었는가**다. diff가 인지 부하를 줄이지 못했거나 불필요한 간접 계층만 늘렸다면 되돌린다.
 
 ## 8. 커밋·리베이스 및 브랜치 마무리
 
 커밋 분할과 브랜치·워크트리 마무리는 [git-workflow-and-versioning](../../addyosmani-agent-skills/skills/git-workflow-and-versioning/SKILL.md)과 [finishing-a-development-branch](../../superpowers/skills/finishing-a-development-branch/SKILL.md)를 따른다.
 
-- 커밋은 빼기 → 구조 재편 → 후속 정리 순의 원자적 커밋으로 나누어 각 단계가 테스트 초록 상태를 유지하게 한다.
+- 커밋은 빼기 → 구조 재편 → 후속 정리 순의 원자적 커밋으로 나누어 각 단계가 테스트 통과 상태를 유지하게 한다.
 - 반영 전 `refactor/<slug>`를 대상 브랜치(`<base>`) 최신 상태 위로 리베이스하고 최종 테스트를 통과시킨다.
 - 대상 브랜치가 `main`(또는 공유 브랜치)이면 직접 반영·푸시하지 않고 PR을 열거나 승인을 기다리며, 일반 작업 브랜치면 `--ff-only`로 선형 반영한 뒤 worktree를 정리한다.
 
@@ -90,7 +90,7 @@
 
 **Reply:**
 - 변경된 구조와 이전 구조의 차이
-- 동작을 고정한 핀(기존/추가 테스트)과 동치성·불변 검증 실행 결과
-- 독자 부하(reader load) 변화
+- 동작 고정 테스트(기존/추가)와 동치성·불변 검증 실행 결과 및 저장된 `evidence/` 경로
+- 코드를 읽는 사람의 인지 부하 변화
 - 실제로 읽고 적용한 서브모듈 스킬 목록과 그로 인해 달라진 선택
 - 반영된 내용과 되돌린 내용 (신규 동작 추가 없음)
