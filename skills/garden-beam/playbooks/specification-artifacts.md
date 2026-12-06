@@ -29,8 +29,9 @@
 
 ## 4. 상호 검증 및 완료 조건 보고
 
-- 원본 의무 ↔ SRS 요구사항 ↔ STS 시험 사례(또는 시험 공백) 간의 추적성과 모순 여부를 점검한다.
-- 모든 미결사항에 대안 비교와 영향 분석이 있는지 확인하고, 누락이 있으면 완료된 명세로 주장하지 않는다.
+- [document-specialist-skill](../../document-specialist-skill/SKILL.md)의 문서 감사 워크플로우(`skills/documentation-specialist/references/workflows/audit-workflow.md`)로 작성된 SRS/STS 자체의 누락·모순·형식 결함을 감사한다.
+- 원본 의무 ↔ SRS 요구사항 ↔ STS 시험 사례(또는 시험 공백) 간의 추적성을 점검한다.
+- 모든 미결사항에 대안 비교와 영향 분석이 있는지 확인하고, 누락이 있으면 [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트에 따라 완료된 명세로 주장하지 않는다.
 - 문서 구조의 정합성만 확인했는지, 실제 승인/충족은 검토자 판단 영역임을 구분해 보고한다.
 
 ---
