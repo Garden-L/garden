@@ -11,10 +11,14 @@ description: 지라 홈페이지(인스턴스)를 구분해 설정·토큰을 �
 
 ## 1. 다중 홈페이지 관리 및 설정·토큰 분리
 
-- 지라 서버(홈페이지)별 설정과 토큰은 `${XDG_CONFIG_HOME:-$HOME/.config}/.jira/` 아래에 1:1로 분리해 관리한다.
+- 지라 서버(홈페이지)별 설정과 토큰은 아래 순서로 탐색하며, 각 디렉터리 안에 1:1로 분리해 관리한다.
+  1. `$JIRA_CONFIG_DIR`
+  2. `<skills-repo>/.jira/` (`skills` 저장소 루트, `.gitignore`로 커밋 차단, 샌드박스 AI 기본 접근 경로)
+  3. `${XDG_CONFIG_HOME:-$HOME/.config}/.jira/`
+- 각 인스턴스는 두 파일로 구성된다.
   - `<instance>.yml`: 서버 URL·프로젝트 설정
   - `<instance>.env`: 해당 서버 전용 `JIRA_API_TOKEN`·`JIRA_AUTH_TYPE` (`chmod 600`)
-- 새 서버를 추가할 때는 기본 설정을 덮어쓰지 말고 `scripts/jira-run.sh --add <instance-name>`을 사용한다.
+- 새 서버를 추가할 때는 기본 설정을 덮어쓰지 말고 `scripts/jira-run.sh --add <instance-name>`(기본 저장 위치: `<skills-repo>/.jira/`, 전역 저장은 `--global`)을 사용한다.
 - 작업을 시작할 때는 먼저 `scripts/jira-run.sh --list`로 등록된 설정 파일, 서버 URL, `.env` 존재 여부를 확인한다.
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)

@@ -1,20 +1,33 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/.jira"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+skills_repo_root="$(cd "$script_dir/../../.." && pwd -P)"
+skills_jira_dir="$skills_repo_root/.jira"
+xdg_jira_dir="${XDG_CONFIG_HOME:-$HOME/.config}/.jira"
+
+if ! command -v jira >/dev/null 2>&1 && [[ -x /opt/homebrew/bin/jira ]]; then
+  export PATH="/opt/homebrew/bin:$PATH"
+fi
 
 usage() {
   cat <<'EOF'
 Usage:
   jira-run.sh --list
-  jira-run.sh --add <instance-name> [--auth-type <basic|bearer>] [--template] [--force]
+  jira-run.sh --add <instance-name> [--auth-type <basic|bearer>] [--template] [--global] [--force]
   jira-run.sh <instance-name> <jira-args...>
+
+Config Search Order:
+  1. $JIRA_CONFIG_DIR
+  2. <skills-repo>/.jira (skills 저장소 루트, gitignored, default for --add)
+  3. ${XDG_CONFIG_HOME:-$HOME/.config}/.jira
 
 Options:
   --list                     등록된 Jira 설정 파일 목록, 서버 URL, .env 존재 여부 확인
   --add <instance-name>      새 Jira 인스턴스 설정(.yml)과 토큰(.env) 추가
   --auth-type <basic|bearer> 인증 방식 지정 (Cloud/ID+PW: basic, 사내 PAT: bearer)
   --template                 jira init 대신 빈 템플릿 YAML 파일 생성 (--add와 함께 사용)
+  --global                   <skills-repo>/.jira 대신 ~/.config/.jira 에 저장 (--add와 함께 사용)
   --force                    기존 설정 파일(.yml, .env) 덮어쓰기 허용 (--add와 함께 사용)
   -h, --help                 도움말 출력
 
@@ -34,27 +47,47 @@ validate_instance_name() {
   fi
 }
 
-list_configs() {
-  if [[ ! -d "$config_dir" ]]; then
-    echo "등록된 설정 디렉터리가 없습니다: $config_dir"
-    exit 0
+search_dirs() {
+  if [[ -n "${JIRA_CONFIG_DIR:-}" ]]; then
+    printf '%s\n' "$JIRA_CONFIG_DIR"
+    return
   fi
+  printf '%s\n' "$skills_jira_dir"
+  if [[ "$xdg_jira_dir" != "$skills_jira_dir" ]]; then
+    printf '%s\n' "$xdg_jira_dir"
+  fi
+}
 
-  local found=0
-  for file in "$config_dir"/*.yml "$config_dir"/.config.yml; do
-    [[ -f "$file" ]] || continue
-    found=1
-    local server env_file has_env
-    server="$(grep -E '^server:' "$file" 2>/dev/null | head -n 1 | sed 's/^server:[[:space:]]*//' || true)"
-    env_file="${file%.yml}.env"
-    has_env="env:없음"
-    [[ -f "$env_file" ]] && has_env="env:있음"
-    printf '%s\t%s\t%s\n' "$file" "${server:-<server 미설정>}" "$has_env"
-  done
+list_configs() {
+  local found=0 dir file server env_file has_env
+  while IFS= read -r dir; do
+    [[ -d "$dir" ]] || continue
+    for file in "$dir"/*.yml "$dir"/.config.yml; do
+      [[ -f "$file" ]] || continue
+      found=1
+      server="$(grep -E '^server:' "$file" 2>/dev/null | head -n 1 | sed 's/^server:[[:space:]]*//' || true)"
+      env_file="${file%.yml}.env"
+      has_env="env:없음"
+      [[ -f "$env_file" ]] && has_env="env:있음"
+      printf '%s\t%s\t%s\n' "$file" "${server:-<server 미설정>}" "$has_env"
+    done
+  done < <(search_dirs)
 
   if (( found == 0 )); then
-    echo "등록된 Jira 설정 파일이 없습니다: $config_dir"
+    echo "등록된 Jira 설정 파일이 없습니다. 확인한 경로:"
+    search_dirs | sed 's/^/  - /'
   fi
+}
+
+resolve_instance_dir() {
+  local name="$1" dir
+  while IFS= read -r dir; do
+    if [[ -f "$dir/${name}.yml" ]]; then
+      printf '%s\n' "$dir"
+      return 0
+    fi
+  done < <(search_dirs)
+  return 1
 }
 
 add_config() {
@@ -63,7 +96,7 @@ add_config() {
   shift
   validate_instance_name "$instance_name"
 
-  local auth_type="" use_template=0 force=0
+  local auth_type="" use_template=0 use_global=0 force=0
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --auth-type)
@@ -76,17 +109,27 @@ add_config() {
         shift
         ;;
       --template) use_template=1; shift ;;
+      --global) use_global=1; shift ;;
       --force) force=1; shift ;;
       -h|--help) usage; exit 0 ;;
       *) echo "알 수 없는 옵션: $1" >&2; usage >&2; exit 1 ;;
     esac
   done
 
-  mkdir -p "$config_dir"
-  chmod 700 "$config_dir"
+  local dest_dir
+  if [[ -n "${JIRA_CONFIG_DIR:-}" ]]; then
+    dest_dir="$JIRA_CONFIG_DIR"
+  elif (( use_global == 1 )); then
+    dest_dir="$xdg_jira_dir"
+  else
+    dest_dir="$skills_jira_dir"
+  fi
 
-  local target_file="$config_dir/${instance_name}.yml"
-  local env_file="$config_dir/${instance_name}.env"
+  mkdir -p "$dest_dir"
+  chmod 700 "$dest_dir"
+
+  local target_file="$dest_dir/${instance_name}.yml"
+  local env_file="$dest_dir/${instance_name}.env"
 
   if [[ ( -f "$target_file" || -f "$env_file" ) && "$force" -ne 1 ]]; then
     echo "오류: 이미 설정 파일이 존재합니다 ($target_file 또는 $env_file). 덮어쓰려면 --force를 사용하세요." >&2
@@ -143,8 +186,7 @@ EOF
     echo "Jira 설정 파일을 생성했습니다: $target_file"
   fi
 
-  local self_path
-  self_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
+  local self_path="$script_dir/$(basename "${BASH_SOURCE[0]}")"
   echo "실행 예시:"
   echo "  $self_path $instance_name me"
   echo "  $self_path $instance_name issue list --plain"
@@ -180,14 +222,14 @@ instance_name="$1"
 shift
 validate_instance_name "$instance_name"
 
-config_file="$config_dir/${instance_name}.yml"
-env_file="$config_dir/${instance_name}.env"
-
-if [[ ! -f "$config_file" ]]; then
-  echo "오류: Jira 설정 파일이 없습니다: $config_file" >&2
+if ! resolved_dir="$(resolve_instance_dir "$instance_name")"; then
+  echo "오류: '$instance_name' Jira 설정 파일을 찾을 수 없습니다." >&2
   echo "jira-run.sh --list 로 등록된 인스턴스를 확인하거나 --add로 추가하세요." >&2
   exit 1
 fi
+
+config_file="$resolved_dir/${instance_name}.yml"
+env_file="$resolved_dir/${instance_name}.env"
 
 if [[ -f "$env_file" ]]; then
   set -a
