@@ -11,7 +11,7 @@ description: .pcap/.pcapng 패킷 캡처 파일을 tshark·capinfos로 빠르고
 
 ## 1. 사전 확인
 
-- `tshark`(필요 시 `/opt/homebrew/bin/tshark`)와 `capinfos` 설치 여부를 먼저 확인한다. 설치되어 있지 않으면 `scripts/ensure-tshark.sh`로 설치한다.
+- `tshark`(필요 시 `/opt/homebrew/bin/tshark`)와 `capinfos` 설치 여부를 먼저 확인한다. 설치되어 있지 않으면 `scripts/install-tshark.sh`로 설치하며, 권한·샌드박스 제한으로 설치할 수 없으면 `Reply:`에 실행 방법을 안내한다.
 - 캡처 파일 경로, 증상(연결 실패, 타임아웃, 지연, 재전송, 프로토콜 오류), 발생 시각 범위가 불명확하면 추측하지 말고 먼저 확인한다.
 
 ## 2. 전체 개요 파악 (요약 통계)
@@ -46,3 +46,4 @@ description: .pcap/.pcapng 패킷 캡처 파일을 tshark·capinfos로 빠르고
 - 분석한 캡처 파일, 시간 범위, 전체 프로토콜/통신 요약
 - 적용한 `tshark` 필터와 확인된 이상 징후(프레임 번호·타임스탬프·근거)
 - 추정되는 원인 및 다음 확인 단계
+- (미설치 시) `scripts/install-tshark.sh` 실행 방법 안내

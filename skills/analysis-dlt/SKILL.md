@@ -11,7 +11,7 @@ description: .dlt(AUTOSAR Diagnostic Log and Trace) 파일을 dlt-viewer로 텍�
 
 ## 1. `dlt-viewer`로 텍스트/CSV 변환
 
-- 먼저 `scripts/ensure-dlt-viewer.sh`로 `dlt-viewer`(macOS는 `DLT Viewer.app/Contents/MacOS/DLT Viewer`) 설치 여부를 확인하고, 없으면 안내에 따라 설치(또는 `--build-from-source`)한 뒤 진행한다. (`dlt-convert`가 있으면 텍스트 변환에 대체 활용할 수 있다.)
+- 먼저 `scripts/install-dlt-viewer.sh`로 `dlt-viewer`(macOS는 `DLT Viewer.app/Contents/MacOS/DLT Viewer`) 설치 여부를 확인하고, 없으면 안내에 따라 설치(또는 `--build-from-source`)한 뒤 진행한다. (`dlt-convert`가 있으면 텍스트 변환에 대체 활용할 수 있다.)
 - 기본 UTF-8 텍스트 변환:
   - `dlt-viewer -s -t -u -c <output.txt> <input.dlt>`
   - CSV 변환: `dlt-viewer -s -t -u --csv -c <output.csv> <input.dlt>`
@@ -48,3 +48,4 @@ description: .dlt(AUTOSAR Diagnostic Log and Trace) 파일을 dlt-viewer로 텍�
 - 전체 범위 요약(ECU/APID 분포, 부팅·리셋 여부, 에러 빈도)
 - 확인된 이상 시점 타임라인과 핵심 로그 근거(시각·ECU·APID·CTID·메시지)
 - 추정되는 근본 원인 및 다음 확인 단계
+- (미설치 시) `scripts/install-dlt-viewer.sh` (또는 `--build-from-source`) 실행 방법 안내

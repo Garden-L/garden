@@ -17,6 +17,7 @@ description: 여러 GitLab 홈페이지(gitlab.com 및 사내 Self-Managed)를 �
   3. `${XDG_CONFIG_HOME:-$HOME/.config}/glab-cli/` (사용자 설정 폴백)
 - 각 인스턴스는 `<instance>.env`(`chmod 600`, `GITLAB_HOST` + `GITLAB_TOKEN`)로 분리해 관리한다.
 - 새 서버를 추가할 때는 `scripts/glab-run.sh --add <instance-name>`(기본 저장 위치: `skills/gitlab-cli/.glab/`)을 사용한다. 필요하면 `--config-dir <path>`로 별도 위치를 지정한다.
+- 먼저 `scripts/install-glab.sh`로 `glab` 설치 여부를 확인하고, 미설치이거나 권한 제한으로 설치할 수 없으면 `Reply:`에 `scripts/install-glab.sh` 실행 방법을 안내한다.
 - 작업을 시작할 때는 먼저 `scripts/glab-run.sh --list`로 등록된 인스턴스, 호스트 URL, `.env` 존재 여부를 확인한다.
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
@@ -46,4 +47,5 @@ description: 여러 GitLab 홈페이지(gitlab.com 및 사내 Self-Managed)를 �
 - 사용한 GitLab 호스트 및 인스턴스 설정 경로
 - 조회 또는 변경한 프로젝트·이슈·MR 번호와 요약(변경 전 → 후)
 - 검증 재조회 결과 및 저장된 `evidence/` 경로
+- (미설치 시) `scripts/install-glab.sh` 실행 방법 안내
 - 실제로 읽고 적용한 서브모듈 스킬 목록

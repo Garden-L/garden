@@ -8,7 +8,7 @@ fi
 usage() {
   cat <<'EOF'
 Usage:
-  ensure-dlt-viewer.sh [--build-from-source]
+  install-dlt-viewer.sh [--build-from-source]
 
 Options:
   --build-from-source  dlt-viewer가 없을 때 COVESA/dlt-viewer 소스를 내려받아 빌드·설치

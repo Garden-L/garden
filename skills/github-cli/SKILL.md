@@ -17,6 +17,7 @@ description: 여러 GitHub 홈페이지(github.com 및 사내 GHES)를 구분해
   3. `${XDG_CONFIG_HOME:-$HOME/.config}/gh/` (사용자 설정 폴백)
 - 각 인스턴스는 `<instance>.env`(`chmod 600`, `GH_HOST` + `GH_TOKEN` 또는 `GH_ENTERPRISE_TOKEN`)로 분리해 관리한다.
 - 새 서버·계정을 추가할 때는 `scripts/gh-run.sh --add <instance-name>`(기본 저장 위치: `skills/github-cli/.gh/`)을 사용한다. 필요하면 `--config-dir <path>`로 별도 위치를 지정한다.
+- 먼저 `scripts/install-gh.sh`로 `gh` 설치 여부를 확인하고, 미설치이거나 권한 제한으로 설치할 수 없으면 `Reply:`에 `scripts/install-gh.sh` 실행 방법을 안내한다.
 - 작업을 시작할 때는 먼저 `scripts/gh-run.sh --list`로 등록된 인스턴스, 호스트 URL, `.env` 존재 여부를 확인한다.
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
@@ -46,4 +47,5 @@ description: 여러 GitHub 홈페이지(github.com 및 사내 GHES)를 구분해
 - 사용한 GitHub 호스트 및 인스턴스 설정 경로
 - 조회 또는 변경한 저장소·이슈·PR 번호와 요약(변경 전 → 후)
 - 검증 재조회 결과 및 저장된 `evidence/` 경로
+- (미설치 시) `scripts/install-gh.sh` 실행 방법 안내
 - 실제로 읽고 적용한 서브모듈 스킬 목록
