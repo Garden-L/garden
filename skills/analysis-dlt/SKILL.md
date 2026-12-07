@@ -11,7 +11,7 @@ description: .dlt(AUTOSAR Diagnostic Log and Trace) 파일을 dlt-viewer로 텍�
 
 ## 1. `dlt-viewer`로 텍스트/CSV 변환
 
-- 먼저 로컬에서 `dlt-viewer`(macOS는 `DLT Viewer.app/Contents/MacOS/DLT Viewer` 또는 `open -a "DLT Viewer.app" --args ...`) 실행 가능 여부를 확인한다. (`dlt-viewer`가 없으면 `dlt-convert` 등 대체 도구 유무를 확인한다.)
+- 먼저 `scripts/ensure-dlt-viewer.sh`로 `dlt-viewer`(macOS는 `DLT Viewer.app/Contents/MacOS/DLT Viewer`) 설치 여부를 확인하고, 없으면 안내에 따라 설치(또는 `--build-from-source`)한 뒤 진행한다. (`dlt-convert`가 있으면 텍스트 변환에 대체 활용할 수 있다.)
 - 기본 UTF-8 텍스트 변환:
   - `dlt-viewer -s -t -u -c <output.txt> <input.dlt>`
   - CSV 변환: `dlt-viewer -s -t -u --csv -c <output.csv> <input.dlt>`
