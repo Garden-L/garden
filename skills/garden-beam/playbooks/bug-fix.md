@@ -5,6 +5,7 @@
 ## 1. 직접 재현 및 피드백 루프 구축
 
 - 문제가 발생한 표면에서 **직접 재현**하고, 실패 재현 로그·응답·스크린샷을 실행 폴더(`evidence/`)에 저장한다. 재현할 수 없는 명확한 환경 사유가 있을 때만 사용자에게 요청한다.
+- 에러 로그·재현 자료(DLT `.dlt`, 패킷 `.pcap`/`.pcapng`, 이슈·로그 파일 등)가 주어지면 [analysis-dlt](../../analysis-dlt/SKILL.md)·[analysis-pcap](../../analysis-pcap/SKILL.md)이나 `skills/`의 해당 스킬·도구로 먼저 분석해 실패 근거를 확보한다.
 - 까다로운 버그나 회귀는 [diagnosing-bugs](../../mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md)를 따라 가장 빠르고 결정적인 실패 신호(단위/통합 테스트, CLI, HTTP 재현 스크립트 등)를 먼저 만든다(비밀값·인증 헤더는 `<REDACTED>`로 마스킹한다).
 
 ## 2. 근본 원인 규명 (수정 금지)

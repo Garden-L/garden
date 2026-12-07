@@ -31,3 +31,6 @@
 [submodule "skills/glab-cli"]
 	path = skills/glab-cli
 	url = https://gitlab.com/gitlab-org/cli.git
+[submodule "skills/secops-agent-kit"]
+	path = skills/secops-agent-kit
+	url = https://github.com/AgentSecOps/SecOpsAgentKit.git
