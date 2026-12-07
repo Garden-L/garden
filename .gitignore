@@ -2,3 +2,5 @@ trash/
 __pycache__/
 *.pyc
 .jira/
+.gh/
+.glab/
