@@ -2,8 +2,8 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-skills_repo_root="$(cd "$script_dir/../../.." && pwd -P)"
-skills_jira_dir="$skills_repo_root/.jira"
+skill_dir="$(cd "$script_dir/.." && pwd -P)"
+skills_jira_dir="$skill_dir/.jira"
 xdg_jira_dir="${XDG_CONFIG_HOME:-$HOME/.config}/.jira"
 
 if ! command -v jira >/dev/null 2>&1 && [[ -x /opt/homebrew/bin/jira ]]; then
@@ -14,20 +14,22 @@ usage() {
   cat <<'EOF'
 Usage:
   jira-run.sh --list
-  jira-run.sh --add <instance-name> [--auth-type <basic|bearer>] [--template] [--global] [--force]
+  jira-run.sh --add <instance-name> [--auth-type <basic|bearer>] [--project <key>] [--board <name>] [--template] [--config-dir <path>] [--force]
   jira-run.sh <instance-name> <jira-args...>
 
 Config Search Order:
   1. $JIRA_CONFIG_DIR
-  2. <skills-repo>/.jira (skills 저장소 루트, gitignored, default for --add)
-  3. ${XDG_CONFIG_HOME:-$HOME/.config}/.jira
+  2. <skills-repo>/skills/jira-cli/.jira (default for --add)
+  3. ${XDG_CONFIG_HOME:-$HOME/.config}/.jira (user config fallback)
 
 Options:
   --list                     등록된 Jira 설정 파일 목록, 서버 URL, .env 존재 여부 확인
   --add <instance-name>      새 Jira 인스턴스 설정(.yml)과 토큰(.env) 추가
   --auth-type <basic|bearer> 인증 방식 지정 (Cloud/ID+PW: basic, 사내 PAT: bearer)
+  --project <key>            기본 Jira 프로젝트 키 (jira init 프로젝트 목록을 건너뜀)
+  --board <name>             기본 보드 이름
   --template                 jira init 대신 빈 템플릿 YAML 파일 생성 (--add와 함께 사용)
-  --global                   <skills-repo>/.jira 대신 ~/.config/.jira 에 저장 (--add와 함께 사용)
+  --config-dir <path>        별도 설정 디렉터리에 저장 (--add와 함께 사용)
   --force                    기존 설정 파일(.yml, .env) 덮어쓰기 허용 (--add와 함께 사용)
   -h, --help                 도움말 출력
 
@@ -96,7 +98,7 @@ add_config() {
   shift
   validate_instance_name "$instance_name"
 
-  local auth_type="" use_template=0 use_global=0 force=0
+  local auth_type="" project_key="" board_name="" use_template=0 force=0 config_dir=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --auth-type)
@@ -108,8 +110,25 @@ add_config() {
         }
         shift
         ;;
+      --project)
+        shift
+        project_key="${1:-}"
+        [[ -n "$project_key" ]] || { echo "오류: --project 뒤에 프로젝트 키를 지정하세요." >&2; exit 1; }
+        shift
+        ;;
+      --board)
+        shift
+        board_name="${1:-}"
+        [[ -n "$board_name" ]] || { echo "오류: --board 뒤에 보드 이름을 지정하세요." >&2; exit 1; }
+        shift
+        ;;
       --template) use_template=1; shift ;;
-      --global) use_global=1; shift ;;
+      --config-dir)
+        shift
+        config_dir="${1:-}"
+        [[ -n "$config_dir" ]] || { echo "오류: --config-dir 뒤에 경로를 지정하세요." >&2; exit 1; }
+        shift
+        ;;
       --force) force=1; shift ;;
       -h|--help) usage; exit 0 ;;
       *) echo "알 수 없는 옵션: $1" >&2; usage >&2; exit 1 ;;
@@ -117,10 +136,10 @@ add_config() {
   done
 
   local dest_dir
-  if [[ -n "${JIRA_CONFIG_DIR:-}" ]]; then
+  if [[ -n "$config_dir" ]]; then
+    dest_dir="$config_dir"
+  elif [[ -n "${JIRA_CONFIG_DIR:-}" ]]; then
     dest_dir="$JIRA_CONFIG_DIR"
-  elif (( use_global == 1 )); then
-    dest_dir="$xdg_jira_dir"
   else
     dest_dir="$skills_jira_dir"
   fi
@@ -181,7 +200,10 @@ EOF
       echo "오류: jira 명령을 찾을 수 없습니다. jira-cli를 먼저 설치하거나 --template 옵션을 사용하세요." >&2
       exit 1
     fi
-    JIRA_CONFIG_FILE="$target_file" JIRA_API_TOKEN="$token" JIRA_AUTH_TYPE="$auth_type" jira init
+    init_args=(init --server "https://${hostname}" --project "$project_key")
+    [[ -n "$auth_type" ]] && init_args+=(--auth-type "$auth_type")
+    [[ -n "$board_name" ]] && init_args+=(--board "$board_name")
+    JIRA_CONFIG_FILE="$target_file" JIRA_API_TOKEN="$token" JIRA_AUTH_TYPE="$auth_type" jira "${init_args[@]}"
     [[ -f "$target_file" ]] && chmod 600 "$target_file"
     echo "Jira 설정 파일을 생성했습니다: $target_file"
   fi

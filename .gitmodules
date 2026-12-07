@@ -25,3 +25,9 @@
 [submodule "skills/awesome-copilot-agents"]
 	path = skills/awesome-copilot-agents
 	url = https://github.com/Code-and-Sorts/awesome-copilot-agents.git
+[submodule "skills/cli"]
+	path = skills/cli
+	url = https://github.com/cli/cli.git
+[submodule "skills/glab-cli"]
+	path = skills/glab-cli
+	url = https://gitlab.com/gitlab-org/cli.git
