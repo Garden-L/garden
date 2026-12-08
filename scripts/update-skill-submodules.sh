@@ -17,8 +17,14 @@ while IFS= read -r submodule_path; do
   found=$((found + 1))
   submodule_dir="$repo_root/$submodule_path"
 
-  if ! git -C "$submodule_dir" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    git submodule update --init -- "$submodule_path"
+  if [[ ! -e "$submodule_dir/.git" ]]; then
+    git submodule sync -- "$submodule_path"
+    git submodule update --init --recursive -- "$submodule_path"
+  fi
+
+  if [[ "$(git -C "$submodule_dir" rev-parse --show-toplevel)" != "$submodule_dir" ]]; then
+    echo "Submodule is not initialized at $submodule_path" >&2
+    exit 1
   fi
 
   if [[ -n "$(git -C "$submodule_dir" status --porcelain)" ]]; then
