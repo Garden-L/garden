@@ -1,6 +1,6 @@
 ---
 name: jira-cli
-description: 지라 홈페이지(인스턴스)를 구분해 설정·토큰을 관리하고 jira-cli로 티켓을 조회·생성·전이·관리할 때 사용한다. 여러개의 지라 인스턴스도 관리 가능한다. 
+description: 지라 홈페이지(인스턴스)를 구분해 설정·토큰을 관리하고 jira-cli로 티켓을 조회·생성·전이·관리할 때 사용한다. 여러 개의 지라 인스턴스도 관리할 수 있다.
 ---
 
 # Jira CLI
@@ -11,15 +11,8 @@ description: 지라 홈페이지(인스턴스)를 구분해 설정·토큰을 �
 
 ## 1. 다중 홈페이지 관리 및 설정·토큰 분리
 
-- 지라 서버(홈페이지)별 설정과 토큰은 아래 순서로 탐색하며, 각 디렉터리 안에 1:1로 분리해 관리한다.
-  1. `$JIRA_CONFIG_DIR`
-  2. `<skills-repo>/skills/jira-cli/.jira/` (이 스킬 디렉터리의 로컬 설정)
-  3. `${XDG_CONFIG_HOME:-$HOME/.config}/.jira/` (사용자 설정 폴백)
-- 각 인스턴스는 두 파일로 구성된다.
-  - `<instance>.yml`: 서버 URL·프로젝트 설정
-  - `<instance>.env`: 해당 서버 전용 `JIRA_API_TOKEN`·`JIRA_AUTH_TYPE` (`chmod 600`)
-- 새 서버를 추가할 때는 기본 설정을 덮어쓰지 말고 `scripts/jira-run.sh --add <instance-name> --project <PROJECT_KEY>`(기본 저장 위치: `skills/jira-cli/.jira/`)을 사용한다. Jira 프로젝트 목록에서 탐색할 필요 없이 프로젝트 키를 `--project`로 직접 지정할 수 있다. 필요하면 `--config-dir <path>`와 `--board <name>`으로 저장 위치·기본 보드를 지정한다.
-- 작업을 시작할 때는 먼저 `scripts/jira-run.sh --list`로 등록된 설정 파일, 서버 URL, `.env` 존재 여부를 확인한다.
+- `jira` 명령이 없으면 `brew install ankitpokhrel/jira-cli/jira-cli`(또는 공식 릴리즈)로 설치 안내 후 진행한다.
+- 작업을 시작할 때는 `scripts/jira-run.sh --list`로 등록된 설정 파일(`.yml`), 서버 URL, `.env` 존재 여부를 먼저 확인한다(새 인스턴스 등록·탐색 경로 상세는 [README.md](README.md) 및 `scripts/jira-run.sh --help` 참고).
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
 
@@ -51,4 +44,5 @@ description: 지라 홈페이지(인스턴스)를 구분해 설정·토큰을 �
 - 사용한 지라 서버 URL 및 인스턴스 설정 경로
 - 조회 또는 변경한 이슈 키와 요약(변경 전 → 후)
 - 검증 재조회 결과 (실행 증거를 남긴 경우 경로 포함)
+- (미설치 시) `jira-cli` 설치 방법 안내
 - 실제로 읽고 적용한 서브모듈 스킬 목록

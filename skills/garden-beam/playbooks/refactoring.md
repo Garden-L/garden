@@ -42,11 +42,7 @@
 - 모듈이 얕거나 경계가 새는 구조라면 [improve-codebase-architecture](../../mattpocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md)와 [codebase-design](../../mattpocock-skills/skills/engineering/codebase-design/SKILL.md)를 읽어 Deletion Test, Deep Module, Seam, Locality 관점으로 목표 형태를 잡는다.
 - 시스템 전반의 구조 재편·기술 부채 해체가 필요하면 [architecture-optimization](../../wondelai-skills/architecture-optimization/SKILL.md), [system-design](../../wondelai-skills/system-design/SKILL.md), [remove-technical-debt](../../wondelai-skills/remove-technical-debt/SKILL.md) 중 필요한 스킬만 선택적으로 참고한다.
 - 도메인 상태·규칙이 조건문으로 흩어져 있다면 [domain-modeling](../../mattpocock-skills/skills/engineering/domain-modeling/SKILL.md) 또는 [type-system-patterns](../../refactoring-skills/skills/type-system-patterns/SKILL.md)를 참고한다.
-- 아키텍처·디자인 패턴·DI 보완이 필요하면 해당 스킬만 선택한다:
-  - [architectural-patterns](../../refactoring-skills/skills/architectural-patterns/SKILL.md)
-  - [design-patterns-creational-structural](../../refactoring-skills/skills/design-patterns-creational-structural/SKILL.md)
-  - [design-patterns-behavioral](../../refactoring-skills/skills/design-patterns-behavioral/SKILL.md)
-  - [dependency-injection-module-patterns](../../refactoring-skills/skills/dependency-injection-module-patterns/SKILL.md)
+- 패턴·DI 보완은 해당 영역만 선택적으로 참고한다: 아키텍처([architectural-patterns](../../refactoring-skills/skills/architectural-patterns/SKILL.md)), 생성·구조([design-patterns-creational-structural](../../refactoring-skills/skills/design-patterns-creational-structural/SKILL.md)), 행위([design-patterns-behavioral](../../refactoring-skills/skills/design-patterns-behavioral/SKILL.md)), DI([dependency-injection-module-patterns](../../refactoring-skills/skills/dependency-injection-module-patterns/SKILL.md)).
 
 ## 5. 더하기 전에 빼기
 
@@ -60,14 +56,7 @@
 
 [refactoring-decision-matrix](../../refactoring-skills/skills/refactoring-decision-matrix/SKILL.md)와 [refactoring-patterns](../../wondelai-skills/refactoring-patterns/SKILL.md)를 기준으로 한 번에 한 가지 변환만 적용하고, 매 단계마다 동작 고정 테스트를 통과 상태로 유지한다. 테스트가 실패하면 디버깅으로 끌지 말고 직전 통과 상태로 되돌린 뒤 더 작은 단계로 나눈다.
 
-- **기법 스킬은 진단된 스멜에 맞는 것만 선택적으로 읽는다:**
-  - 긴 메서드·중복·죽은 코드 → [refactor-composing-methods](../../refactoring-skills/skills/refactor-composing-methods/SKILL.md)
-  - 클래스 간 책임 이동 → [refactor-moving-features](../../refactoring-skills/skills/refactor-moving-features/SKILL.md)
-  - 원시값·데이터 구조 개선 → [refactor-organizing-data](../../refactoring-skills/skills/refactor-organizing-data/SKILL.md)
-  - 복잡한 조건문 단순화 → [refactor-simplifying-conditionals](../../refactoring-skills/skills/refactor-simplifying-conditionals/SKILL.md)
-  - 메서드 시그니처·호출 단순화 → [refactor-simplifying-method-calls](../../refactoring-skills/skills/refactor-simplifying-method-calls/SKILL.md)
-  - 상속·일반화·템플릿화 → [refactor-generalization](../../refactoring-skills/skills/refactor-generalization/SKILL.md)
-  - 함수형 변환 → [refactor-functional-patterns](../../refactoring-skills/skills/refactor-functional-patterns/SKILL.md)
+- **진단된 스멜에 맞는 기법만 선택적으로 읽는다:** 메서드·중복([refactor-composing-methods](../../refactoring-skills/skills/refactor-composing-methods/SKILL.md)), 책임 이동([refactor-moving-features](../../refactoring-skills/skills/refactor-moving-features/SKILL.md)), 데이터 구조([refactor-organizing-data](../../refactoring-skills/skills/refactor-organizing-data/SKILL.md)), 조건문([refactor-simplifying-conditionals](../../refactoring-skills/skills/refactor-simplifying-conditionals/SKILL.md)), 시그니처([refactor-simplifying-method-calls](../../refactoring-skills/skills/refactor-simplifying-method-calls/SKILL.md)), 일반화([refactor-generalization](../../refactoring-skills/skills/refactor-generalization/SKILL.md)), 함수형([refactor-functional-patterns](../../refactoring-skills/skills/refactor-functional-patterns/SKILL.md)).
 - **가독성·점진적 실행:** [code-simplification](../../addyosmani-agent-skills/skills/code-simplification/SKILL.md)과 [clean-code](../../wondelai-skills/clean-code/SKILL.md) 기준으로 중첩·표현을 평탄화하고 고수준→저수준 하향식(Stepdown) 서술 순서로 맞춘다. 함수를 잘게 쪼개 시선 점프만 늘리지 말고, 불필요한 단일 호출 래퍼·점프는 과감히 인라인한다. 작업은 [incremental-implementation](../../addyosmani-agent-skills/skills/incremental-implementation/SKILL.md)의 얇은 슬라이스(수정 → 테스트 → 검증) 리듬으로 진행한다.
 - **API/시그니처 변경 시:** 모든 호출자를 같은 웨이브에서 마이그레이션하고 이전 경로를 즉시 삭제한다. 호환용 임시 래퍼나 구·신 병렬 경로를 남기지 않는다. 이름 변경 후에는 문자열·문서·역참조까지 직접 검색해 확인한다.
 - **브랜치 분리 및 워크트리 격리:** [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 규율에 따라 수정 전 `refactor/<slug>` 브랜치부터 분리한다. (여러 파일 그룹을 병렬로 나눌 때만 [refactor](../../refactoring-skills/skills/refactor/SKILL.md)의 파일 격리 매트릭스를 함께 적용한다.)

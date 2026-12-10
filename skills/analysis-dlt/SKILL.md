@@ -11,13 +11,11 @@ description: .dlt(AUTOSAR Diagnostic Log and Trace) 파일을 dlt-viewer로 텍�
 
 ## 1. `dlt-viewer`로 텍스트/CSV 변환
 
-- 먼저 `scripts/install-dlt-viewer.sh`로 `dlt-viewer`(macOS는 `DLT Viewer.app/Contents/MacOS/DLT Viewer`) 설치 여부를 확인하고, 없으면 안내에 따라 설치(또는 `--build-from-source`)한 뒤 진행한다. (`dlt-convert`가 있으면 텍스트 변환에 대체 활용할 수 있다.)
-- 기본 UTF-8 텍스트 변환:
-  - `dlt-viewer -s -t -u -c <output.txt> <input.dlt>`
-  - CSV 변환: `dlt-viewer -s -t -u --csv -c <output.csv> <input.dlt>`
-- **Non-Verbose 디코딩 / 사전 필터링**:
-  - 페이로드가 ID/바이너리 형태로만 보이면 디코더 플러그인 설정이 저장된 프로젝트 파일(`.dlp`)을 함께 전달한다: `dlt-viewer -s -t -u -c <output.txt> <input.dlt> <project.dlp>`
-  - 필터 파일(`.dlf`)이 있으면 함께 넘겨 불필요한 로그를 처음부터 제외한다.
+- 먼저 `scripts/install-dlt-viewer.sh`로 `dlt-viewer` 실행 가능 여부를 확인한다(설치·소스 빌드 방법은 [README.md](README.md) 참고).
+- macOS에서 `dlt-viewer` CLI 헤드리스 변환이 실패하거나 GUI가 뜨면 `dlt-convert`(예: `dlt-convert -a <input.dlt> > <output.txt>`)로 즉시 전환한다.
+- 기본 UTF-8 텍스트/CSV 변환:
+  - 텍스트: `dlt-viewer -s -t -u -c <output.txt> <input.dlt>` / CSV: `dlt-viewer -s -t -u --csv -c <output.csv> <input.dlt>`
+- **Non-Verbose 디코딩 / 대용량 필터링:** 페이로드가 ID/바이너리 형태로만 보이면 `.dlp` 디코더 프로젝트를 함께 넘기고(`... <input.dlt> <project.dlp>`), 수십 MB 이상 대용량 파일은 `.dlf` 필터나 시간·APID 조건으로 먼저 줄여 변환한다.
 - 변환된 텍스트 파일은 작업 폴더의 임시/분석 경로에 두고, Git 추적 대상에 포함되지 않게 주의한다.
 
 ## 2. 전체 분포 먼저 파악

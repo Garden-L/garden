@@ -31,6 +31,7 @@ Options:
   -h, --help                 도움말 출력
 
 Examples:
+  glab-run.sh --add personal --hostname gitlab.com
   glab-run.sh --add corp --hostname gitlab.company.com
   glab-run.sh --list
   glab-run.sh corp auth status
@@ -206,7 +207,7 @@ source "$env_file"
 set +a
 
 if ! command -v glab >/dev/null 2>&1; then
-  echo "오류: glab 명령을 찾을 수 없습니다." >&2
+  echo "오류: glab 명령을 찾을 수 없습니다. scripts/install-glab.sh로 먼저 설치하세요." >&2
   exit 1
 fi
 

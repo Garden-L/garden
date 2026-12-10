@@ -16,11 +16,12 @@
 - **장애·회귀·성능 원인 추적:** [diagnosing-bugs](../../mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md)를 따라 재현 신호와 런타임 근거로 가설을 좁힌다(비밀값·인증 정보는 `<REDACTED>`로 마스킹한다).
 - **구조적 병목·기술 부채 조사:** [improve-codebase-architecture](../../mattpocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md)와 [detect-code-smells](../../refactoring-skills/skills/detect-code-smells/SKILL.md)로 얕은 모듈·스멜·결합도를 식별한다.
 
-## 3. 사실·추론 구분 및 다음 단계 제안
+## 3. 사실·추론 구분, 중단 기준 및 다음 단계 인계
 
 - **관측된 사실(파일 경로, 라인, 실행 출력)**과 **추론·가설**을 분명히 구분해 적는다. 확인하지 않은 동작을 사실처럼 적지 않는다.
+- **탐색 중단 기준:** 질문에 답할 근거(파일·심볼·실행 출력)가 확보되었거나, 남은 미확인 사항이 실제 실행 환경·권한 부족 때문이면 관련 없는 파일까지 넓히지 말고 그 지점에서 멈춰 미확인 범위로 보고한다.
 - 여러 모듈을 거치는 호출·데이터 흐름이 복잡하면 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙에 따라 흐름을 함께 도식화한다.
-- 조사가 끝나면 바로 실행 가능한 다음 선택지(예: `bug-fix`로 수정, `refactoring`으로 구조 개선, 또는 현상 유지)와 각 선택의 영향 범위를 제시한다.
+- **다음 플레이북 인계 항목:** 수정(`bug-fix`, `feature`, `refactoring`)으로 넘길 때는 중복 탐색을 막기 위해 **영향 파일·심볼 목록, 연관 테스트 목록, 확인된 재현·검증 명령**을 반드시 함께 남긴다.
 
 ---
 
@@ -28,5 +29,5 @@
 - 조사 질문에 대한 결론 요약
 - 확인된 사실과 근거 (파일·라인·실행 출력)
 - 남아 있는 미확인 사항 또는 가설
-- 권장 다음 단계 (`bug-fix` / `refactoring` / `feature` 등)
+- 권장 다음 단계 (`bug-fix` / `refactoring` / `feature` 등) 및 인계 항목(영향 파일·연관 테스트·재현 명령)
 - 실제로 읽고 적용한 서브모듈 스킬 목록과 그로 인해 달라진 선택

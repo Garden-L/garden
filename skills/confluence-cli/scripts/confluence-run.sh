@@ -281,5 +281,27 @@ if ! command -v confluence >/dev/null 2>&1; then
   exit 1
 fi
 
+if [[ "${CONFLUENCE_READ_ONLY:-false}" == "true" ]]; then
+  subcmd="${1:-}"
+  case "$subcmd" in
+    create|create-child|update|move|delete|comment|comment-resolve|comment-delete|attachment-upload|attachment-delete)
+      echo "오류: CONFLUENCE_READ_ONLY=true 설정으로 인해 쓰기 명령('$subcmd')이 차단되었습니다." >&2
+      exit 1
+      ;;
+    copy-tree)
+      if [[ " $* " != *" --dry-run "* ]]; then
+        echo "오류: CONFLUENCE_READ_ONLY=true 설정으로 인해 --dry-run 없는 copy-tree가 차단되었습니다." >&2
+        exit 1
+      fi
+      ;;
+    api)
+      if printf '%s\n' "$@" | grep -Eqi '^(POST|PUT|PATCH|DELETE)$'; then
+        echo "오류: CONFLUENCE_READ_ONLY=true 설정으로 인해 쓰기 api 호출이 차단되었습니다." >&2
+        exit 1
+      fi
+      ;;
+  esac
+fi
+
 export CONFLUENCE_CONFIG_DIR="$resolved_dir"
 exec confluence "$@"

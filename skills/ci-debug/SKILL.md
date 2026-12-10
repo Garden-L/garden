@@ -11,7 +11,7 @@ description: 로컬에서는 통과하지만 GitHub Actions 또는 GitLab CI에�
 
 ## 1. 실패한 Run / Pipeline 특정
 
-- 호스트·인스턴스가 여러 개면 먼저 [github-cli](../github-cli/SKILL.md)(`gh-run.sh`) 또는 [gitlab-cli](../gitlab-cli/SKILL.md)(`glab-run.sh`)로 대상 서버를 확정한다.
+- 호스트·인스턴스가 여러 개면 먼저 `gh-run.sh --list` / `glab-run.sh --list`로 확인하고 [github-cli](../github-cli/SKILL.md) 또는 [gitlab-cli](../gitlab-cli/SKILL.md)로 대상 서버를 확정한다.
 - 아래 우선순위로 실패 실행을 고른다:
   1. 사용자가 전달한 Run / Pipeline / Job URL 또는 ID
   2. 현재 로컬 브랜치나 열려 있는 PR/MR의 최신 실패 실행 (`gh run list --branch <branch> --status failure --limit 5` / `glab ci list`)

@@ -11,14 +11,8 @@ description: 여러 GitHub 홈페이지(github.com 및 사내 GHES)를 구분해
 
 ## 1. 다중 홈페이지 관리 및 설정·토큰 분리
 
-- GitHub 서버(홈페이지)별 설정과 토큰은 아래 순서로 탐색하며 관리한다.
-  1. `$GH_CONFIG_DIR`
-  2. `<skills-repo>/skills/github-cli/.gh/` (이 스킬 디렉터리의 로컬 설정, `.gitignore`로 커밋 차단)
-  3. `${XDG_CONFIG_HOME:-$HOME/.config}/gh/` (사용자 설정 폴백)
-- 각 인스턴스는 `<instance>.env`(`chmod 600`, `GH_HOST` + `GH_TOKEN` 또는 `GH_ENTERPRISE_TOKEN`)로 분리해 관리한다.
-- 새 서버·계정을 추가할 때는 `scripts/gh-run.sh --add <instance-name>`(기본 저장 위치: `skills/github-cli/.gh/`)을 사용한다. 필요하면 `--config-dir <path>`로 별도 위치를 지정한다.
 - 먼저 `scripts/install-gh.sh`로 `gh` 설치 여부를 확인하고, 미설치이거나 권한 제한으로 설치할 수 없으면 `Reply:`에 `scripts/install-gh.sh` 실행 방법을 안내한다.
-- 작업을 시작할 때는 먼저 `scripts/gh-run.sh --list`로 등록된 인스턴스, 호스트 URL, `.env` 존재 여부를 확인한다.
+- 작업을 시작할 때는 `scripts/gh-run.sh --list`로 등록된 인스턴스, 호스트 URL, `.env` 존재 여부를 먼저 확인한다(새 인스턴스 등록·탐색 경로 상세는 [README.md](README.md) 및 `scripts/gh-run.sh --help` 참고).
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
 

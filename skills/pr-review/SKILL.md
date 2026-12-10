@@ -15,7 +15,7 @@ GitHub/GitLab에 코멘트를 등록·승인·머지하거나 원격 브랜치�
 ## 1. 모드 판별 및 PR/MR·연관 맥락 수집
 
 - **모드 판별:** 남의 PR/MR을 검토하는 요청인지(`## 2`), 내 PR/MR에 달린 리뷰 코멘트를 처리하는 요청인지(`## 3`) 먼저 확정한다.
-- **PR/MR·diff·스레드 조회:** GitHub는 [github-cli](../github-cli/SKILL.md)(`gh-run.sh`), GitLab은 [gitlab-cli](../gitlab-cli/SKILL.md)(`glab-run.sh`)를 사용해 대상 PR/MR 메타데이터, 변경 파일 목록, 전체 diff, 기존 리뷰 코멘트/스레드를 가져온다.
+- **PR/MR·diff·스레드 조회:** 먼저 `gh-run.sh --list` / `glab-run.sh --list`로 호스트·인스턴스를 확인한 뒤, GitHub는 [github-cli](../github-cli/SKILL.md)(`gh-run.sh`), GitLab은 [gitlab-cli](../gitlab-cli/SKILL.md)(`glab-run.sh`)를 사용해 대상 PR/MR 메타데이터, 변경 파일 목록, 전체 diff, 기존 리뷰 코멘트/스레드를 가져온다.
 - **연관 이슈·요구사항 대조:** PR/MR 본문이나 브랜치명에 이슈 키(예: `PROJ-123`)가 있으면 [jira-cli](../jira-cli/SKILL.md)로 티켓 요구사항과 수용 기준을 함께 조회한다.
 - **호출부·기존 테스트 확인:** diff만 따로 읽지 말고, 변경된 함수·타입·API의 실제 호출자와 기존 테스트를 저장소에서 직접 찾아 함께 읽는다(복잡한 변경 흐름 파악이 필요하면 [explain-code](../explain-code/SKILL.md) 참고).
 

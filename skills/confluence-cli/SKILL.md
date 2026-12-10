@@ -11,16 +11,9 @@ description: 여러 Confluence 홈페이지(Atlassian Cloud 및 사내 Server/Da
 
 ## 1. 다중 홈페이지 관리 및 설정·토큰 분리
 
-- Confluence 서버(홈페이지)별 설정과 토큰은 아래 순서로 탐색하며 관리한다.
-  1. `$CONFLUENCE_CONFIG_DIR`
-  2. `<skills-repo>/skills/confluence-cli/.confluence/` (이 스킬 디렉터리의 로컬 설정, `.gitignore`로 커밋 차단)
-  3. `${XDG_CONFIG_HOME:-$HOME/.config}/confluence-cli/` (사용자 설정 폴백)
-- 각 인스턴스는 `<instance>.env`(`chmod 600`, `CONFLUENCE_DOMAIN`, `CONFLUENCE_API_PATH`, `CONFLUENCE_AUTH_TYPE`, `CONFLUENCE_EMAIL`(basic 시), `CONFLUENCE_API_TOKEN`, 선택적으로 `CONFLUENCE_READ_ONLY`)로 분리해 관리한다.
-  - **Atlassian Cloud:** `CONFLUENCE_API_PATH=/wiki/rest/api`, `CONFLUENCE_AUTH_TYPE=basic`
-  - **사내 Server / Data Center:** `CONFLUENCE_API_PATH=/rest/api`, `CONFLUENCE_AUTH_TYPE=bearer` (PAT 사용)
-- 새 서버·계정을 추가할 때는 `scripts/confluence-run.sh --add <instance-name>`(기본 저장 위치: `skills/confluence-cli/.confluence/`)을 사용한다. 필요하면 `--config-dir <path>`로 별도 위치를 지정한다.
 - 먼저 `scripts/install-confluence.sh`로 `confluence` 설치 여부를 확인하고, 미설치이거나 권한 제한으로 설치할 수 없으면 `Reply:`에 `scripts/install-confluence.sh` 실행 방법을 안내한다.
-- 작업을 시작할 때는 먼저 `scripts/confluence-run.sh --list`로 등록된 인스턴스, 도메인, API 경로, `.env` 존재 여부를 확인한다.
+- 작업을 시작할 때는 `scripts/confluence-run.sh --list`로 등록된 인스턴스, 도메인, API 경로, `.env` 존재 여부를 먼저 확인한다(새 인스턴스 등록·설치·환경변수 상세는 [README.md](README.md) 및 `scripts/confluence-run.sh --help` 참고).
+- Cloud는 `CONFLUENCE_API_PATH=/wiki/rest/api` + `CONFLUENCE_AUTH_TYPE=basic`, 사내 Server/DC는 `/rest/api` + `bearer`를 사용한다.
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
 

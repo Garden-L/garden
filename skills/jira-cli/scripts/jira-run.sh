@@ -14,7 +14,7 @@ usage() {
   cat <<'EOF'
 Usage:
   jira-run.sh --list
-  jira-run.sh --add <instance-name> [--auth-type <basic|bearer>] [--project <key>] [--board <name>] [--template] [--config-dir <path>] [--force]
+  jira-run.sh --add <instance-name> [--server <url>] [--auth-type <basic|bearer>] [--project <key>] [--board <name>] [--template] [--config-dir <path>] [--force]
   jira-run.sh <instance-name> <jira-args...>
 
 Config Search Order:
@@ -25,6 +25,7 @@ Config Search Order:
 Options:
   --list                     등록된 Jira 설정 파일 목록, 서버 URL, .env 존재 여부 확인
   --add <instance-name>      새 Jira 인스턴스 설정(.yml)과 토큰(.env) 추가
+  --server <url>             Jira 서버 URL 또는 호스트명 (예: https://jira.company.com)
   --auth-type <basic|bearer> 인증 방식 지정 (Cloud/ID+PW: basic, 사내 PAT: bearer)
   --project <key>            기본 Jira 프로젝트 키 (jira init 프로젝트 목록을 건너뜀)
   --board <name>             기본 보드 이름
@@ -34,7 +35,8 @@ Options:
   -h, --help                 도움말 출력
 
 Examples:
-  jira-run.sh --add rnd --auth-type bearer
+  jira-run.sh --add rnd --server https://jira.company.com --auth-type bearer --project PROJ
+  jira-run.sh --add cloud --server https://company.atlassian.net --auth-type basic --project PROJ
   jira-run.sh --list
   jira-run.sh rnd me
   jira-run.sh rnd issue list --plain
@@ -98,9 +100,15 @@ add_config() {
   shift
   validate_instance_name "$instance_name"
 
-  local auth_type="" project_key="" board_name="" use_template=0 force=0 config_dir=""
+  local server_url="" auth_type="" project_key="" board_name="" use_template=0 force=0 config_dir=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --server)
+        shift
+        server_url="${1:-}"
+        [[ -n "$server_url" ]] || { echo "오류: --server 뒤에 URL을 지정하세요." >&2; exit 1; }
+        shift
+        ;;
       --auth-type)
         shift
         auth_type="${1:-}"
@@ -197,10 +205,17 @@ EOF
     echo "템플릿 설정 파일을 생성했습니다: $target_file"
   else
     if ! command -v jira >/dev/null 2>&1; then
-      echo "오류: jira 명령을 찾을 수 없습니다. jira-cli를 먼저 설치하거나 --template 옵션을 사용하세요." >&2
+      echo "오류: jira 명령을 찾을 수 없습니다. 'brew install ankitpokhrel/jira-cli/jira-cli'로 먼저 설치하거나 --template 옵션을 사용하세요." >&2
       exit 1
     fi
-    init_args=(init --server "https://${hostname}" --project "$project_key")
+    if [[ -z "$server_url" && -t 0 ]]; then
+      read -rp "Jira 서버 URL을 입력하세요 (예: https://jira.company.com): " server_url
+    fi
+    [[ -n "$server_url" ]] || { echo "오류: Jira 서버 URL이 비어 있습니다. --server로 지정하세요." >&2; exit 1; }
+    [[ "$server_url" == http://* || "$server_url" == https://* ]] || server_url="https://${server_url}"
+    server_url="${server_url%/}"
+    init_args=(init --server "$server_url")
+    [[ -n "$project_key" ]] && init_args+=(--project "$project_key")
     [[ -n "$auth_type" ]] && init_args+=(--auth-type "$auth_type")
     [[ -n "$board_name" ]] && init_args+=(--board "$board_name")
     JIRA_CONFIG_FILE="$target_file" JIRA_API_TOKEN="$token" JIRA_AUTH_TYPE="$auth_type" jira "${init_args[@]}"
@@ -261,7 +276,7 @@ if [[ -f "$env_file" ]]; then
 fi
 
 if ! command -v jira >/dev/null 2>&1; then
-  echo "오류: jira 명령을 찾을 수 없습니다." >&2
+  echo "오류: jira 명령을 찾을 수 없습니다. 'brew install ankitpokhrel/jira-cli/jira-cli'로 먼저 설치하세요." >&2
   exit 1
 fi
 

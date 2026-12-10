@@ -14,9 +14,14 @@ for skill_dir in "$skills_dir"/*; do
   skill_md="$skill_dir/SKILL.md"
   [[ -f "$skill_md" ]] || continue
 
-  # frontmatter name/description 확인
-  if ! head -n 10 "$skill_md" | grep -q '^name:'; then
+  # 서브모듈 디렉터리는 외부 저장소 규약을 따르므로 name-디렉터리 일치 검사 제외
+  dir_name="$(basename "$skill_dir")"
+  fm_name="$(head -n 10 "$skill_md" | awk -F': *' '/^name:/ {print $2; exit}' | tr -d "\"'\r")"
+  if [[ -z "$fm_name" ]]; then
     echo "오류: frontmatter 'name:' 누락 -> ${skill_md#$repo_dir/}" >&2
+    errors=$((errors + 1))
+  elif [[ ! -e "$skill_dir/.git" && "$fm_name" != "$dir_name" ]]; then
+    echo "오류: frontmatter name('$fm_name')과 디렉터리명('$dir_name') 불일치 -> ${skill_md#$repo_dir/}" >&2
     errors=$((errors + 1))
   fi
   if ! head -n 10 "$skill_md" | grep -q '^description:'; then
@@ -35,7 +40,7 @@ for skill_dir in "$skills_dir"/*; do
     fi
   done < <(grep -Eo '(\.\./)+[a-zA-Z0-9._/-]+/SKILL\.md' "$skill_md" | sort -u || true)
 
-  # scripts/*.sh 실행 권한 확인
+  # scripts/*.sh 실행 권한 및 문법 검사
   if [[ -d "$skill_dir/scripts" ]]; then
     for sh_file in "$skill_dir/scripts"/*.sh; do
       [[ -f "$sh_file" ]] || continue
@@ -43,7 +48,24 @@ for skill_dir in "$skills_dir"/*; do
         echo "오류: 실행 권한(+x) 없음 -> ${sh_file#$repo_dir/}" >&2
         errors=$((errors + 1))
       fi
+      if ! bash -n "$sh_file"; then
+        echo "오류: 쉘 문법 오류 -> ${sh_file#$repo_dir/}" >&2
+        errors=$((errors + 1))
+      fi
     done
+  fi
+done
+
+# 3. 루트 scripts/*.sh 실행 권한 및 문법 검사
+for sh_file in "$repo_dir/scripts"/*.sh; do
+  [[ -f "$sh_file" ]] || continue
+  if [[ ! -x "$sh_file" ]]; then
+    echo "오류: 실행 권한(+x) 없음 -> ${sh_file#$repo_dir/}" >&2
+    errors=$((errors + 1))
+  fi
+  if ! bash -n "$sh_file"; then
+    echo "오류: 쉘 문법 오류 -> ${sh_file#$repo_dir/}" >&2
+    errors=$((errors + 1))
   fi
 done
 

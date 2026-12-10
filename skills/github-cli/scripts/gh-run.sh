@@ -31,6 +31,7 @@ Options:
   -h, --help                 도움말 출력
 
 Examples:
+  gh-run.sh --add personal --hostname github.com
   gh-run.sh --add corp --hostname github.company.com
   gh-run.sh --list
   gh-run.sh corp auth status
@@ -213,7 +214,7 @@ source "$env_file"
 set +a
 
 if ! command -v gh >/dev/null 2>&1; then
-  echo "오류: gh 명령을 찾을 수 없습니다." >&2
+  echo "오류: gh 명령을 찾을 수 없습니다. scripts/install-gh.sh로 먼저 설치하세요." >&2
   exit 1
 fi
 
