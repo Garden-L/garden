@@ -4,3 +4,4 @@ __pycache__/
 .jira/
 .gh/
 .glab/
+.confluence/

@@ -4,6 +4,8 @@
 
 ## 1. 일치하는 표면에서 직접 재현 (사용자 떠넘기기 금지)
 
+- 비표준 빌드·테스트 구조 때문에 실행 방법부터 불분명하면 [extract-automation](../../extract-automation/SKILL.md)으로 CI·빌드 설정을 먼저 파악해 기본 실행·빌드 스크립트를 확보한 뒤 재현에 들어간다.
+
 - 다른 디버깅 절차에서 사용자에게 재현을 요청하라고 하더라도, 먼저 **문제가 발생한 동일한 표면에서 직접 재현**한다. 하드웨어·실차·폐쇄망·권한 부족 등 도달할 수 없는 구체적 환경 사유가 확인되기 전에는 사용자에게 재현을 미루지 않는다.
 - 에러 자료(DLT `.dlt`, 패킷 `.pcap`/`.pcapng`, 이슈·로그 파일 등)가 주어지면 [analysis-dlt](../../analysis-dlt/SKILL.md)·[analysis-pcap](../../analysis-pcap/SKILL.md)이나 `skills/`의 해당 스킬·도구로 먼저 분석해 실패 근거를 확보한다.
 - 바로 재현되지 않으면 트리거 합성·조건 축소·반복 횟수 지정·계측 추가로 재현을 시도하되, 정해진 시도 내에서도 끝내 발화하지 않으면 시도한 조건과 환경 제약을 기록해 보고한다.
@@ -19,25 +21,23 @@
 
 ## 3. 브랜치 격리 및 최소 수정 계획
 
-- 현재 브랜치가 `main`(또는 기본·공유 브랜치)이라면 수정 전에 `fix/<slug>` 브랜치부터 분리한다([using-git-worktrees](../../superpowers/skills/using-git-worktrees/SKILL.md), [git-workflow-and-versioning](../../addyosmani-agent-skills/skills/git-workflow-and-versioning/SKILL.md)).
+- [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 규율에 따라 수정 전 `fix/<slug>` 브랜치부터 분리한다.
 - 수정이 함수·모듈 경계를 넘으면 [codebase-design](../../mattpocock-skills/skills/engineering/codebase-design/SKILL.md)으로 경계 영향도를 먼저 잡고, 근거가 요구하는 **가장 작은 수정**만 계획한다.
 
 ## 4. 실패 재현 우선 및 근본 원인 제거
 
-- 로컬 테스트 비용이 낮고 명확하면 [test-driven-development](../../superpowers/skills/test-driven-development/SKILL.md) 또는 [tdd](../../mattpocock-skills/skills/engineering/tdd/SKILL.md)를 따라 **실패하는 재현 테스트를 먼저 작성해 실패를 확인**한 뒤 수정한다(통합 의존성이 커서 단위 테스트 작성이 과도하게 무겁거나 불명확하면 1단계의 실제 표면 재현을 기준으로 진행한다).
+- 로컬 테스트 비용이 낮고 명확하면 [SKILL.md](../SKILL.md) `Shared Rules`의 TDD 선택 기준에 따라 **실패하는 재현 테스트를 먼저 작성해 실패를 확인**한 뒤 수정한다(통합 의존성이 커서 단위 테스트 작성이 과도하게 무겁거나 불명확하면 1단계의 실제 표면 재현을 기준으로 진행한다).
 - 에러 삼키기나 무근거 null 체크로 증상을 덮지 말고, 증상이 드러난 지점이 아니라 2단계에서 확정한 **원인 시작 지점**을 제거한다.
 
 ## 5. 동일 표면 검증 (단위 테스트만으로 갈음 금지)
 
-- [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트를 따른다.
-- 1단계에서 실패했던 **동일한 재현 표면**에서 수정 후 통과를 직접 확인하고 통과 `evidence/`를 저장한다. "판정 불가(inconclusive)"나 다른 표면 통과는 합격이 아니며, 반드시 명시한다. 단위 테스트는 분기 동작을 보여줄 뿐 실제 버그 부재를 증명하지 않는다.
+- [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 검증 게이트를 따라, 1단계에서 실패했던 **동일한 재현 표면**에서 수정 후 통과를 직접 확인하고 `evidence/`에 저장한다. "판정 불가"나 다른 표면 통과는 합격이 아니며, 반드시 명시한다. 단위 테스트는 분기 동작을 보여줄 뿐 실제 버그 부재를 증명하지 않는다.
 - 관련 기존 테스트 스위트도 최신 상태에서 실행해 회귀가 없음을 확인한다.
 
 ## 6. 커밋 순서 분리 및 브랜치 마무리
 
-- [git-workflow-and-versioning](../../addyosmani-agent-skills/skills/git-workflow-and-versioning/SKILL.md)과 [finishing-a-development-branch](../../superpowers/skills/finishing-a-development-branch/SKILL.md)를 따른다.
-- 재현 테스트(또는 재현 스크립트)를 작성한 경우 Git 이력에서 **실패 재현 커밋이 수정 커밋보다 먼저** 오도록 분리해 각 단계의 검증 가능성을 남긴다.
-- 대상 브랜치(`<base>`) 위로 리베이스한 뒤, `<base>`가 `main`(또는 공유 브랜치)이면 PR/승인을 거치고 일반 작업 브랜치면 `--ff-only`로 반영 후 worktree를 정리한다.
+- 영구 회귀 테스트(또는 공용으로 승격한 재현 스크립트)를 커밋할 때는 Git 이력에서 **실패 재현 커밋이 수정 커밋보다 먼저** 오도록 분리해 검증 가능성을 남긴다(일회성 재현 스크립트는 `runs/`에만 두고 커밋하지 않는다).
+- 이후 커밋·리베이스·PR/`--ff-only`·worktree 정리는 [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 마무리 규율을 따른다.
 
 ---
 

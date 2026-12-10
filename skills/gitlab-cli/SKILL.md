@@ -22,7 +22,7 @@ description: 여러 GitLab 홈페이지(gitlab.com 및 사내 Self-Managed)를 �
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
 
-- **어떤 인스턴스(`.env`/호스트)를 써야 할지 조금이라도 애매하거나 헷갈리면 추측하지 말고 [grilling](../mattpocock-skills/skills/productivity/grilling/SKILL.md)을 따라 사용자에게 먼저 질문한다.**
+- **어떤 인스턴스(`.env`/호스트)를 써야 할지 조금이라도 애매하거나 헷갈리면 추측하지 말고 [grill-me](../mattpocock-skills/skills/productivity/grill-me/SKILL.md)을 따라 사용자에게 먼저 질문한다.**
   - 등록된 인스턴스가 2개 이상인데 사용자가 대상 호스트·인스턴스를 특정하지 않은 경우
   - 현재 Git 저장소의 `origin`과 다른 GitLab 서버를 대상으로 작업해야 하는 경우
   - 기존 인스턴스 설정을 덮어쓰거나 토큰을 재등록해야 하는 경우
@@ -39,13 +39,13 @@ description: 여러 GitLab 홈페이지(gitlab.com 및 사내 Self-Managed)를 �
 
 - 변경 실행 후 `scripts/glab-run.sh <instance-name> mr view <NUM> --output json` 또는 `issue view` 등으로 실제 반영 결과를 재조회해 확인한다.
 - `.env` 파일과 토큰 값은 절대 출력하지 않으며, 로그·증거의 토큰·비밀값은 `<REDACTED>`로 마스킹한다.
-- 실행 명령어·결과·캡처는 `docs/garden-beam/runs/<YYYY-MM-DD>-<task-slug>/evidence/`에 남기고 `summary.md`에 연결한다.
+- 상위 워크플로우(예: `garden-beam`)가 지정한 실행 기록·증거 경로가 있으면 그곳에 남기고, 단독 실행 시에는 비밀값 마스킹만 유지한다.
 
 ---
 
 **Reply:**
 - 사용한 GitLab 호스트 및 인스턴스 설정 경로
 - 조회 또는 변경한 프로젝트·이슈·MR 번호와 요약(변경 전 → 후)
-- 검증 재조회 결과 및 저장된 `evidence/` 경로
+- 검증 재조회 결과 (실행 증거를 남긴 경우 경로 포함)
 - (미설치 시) `scripts/install-glab.sh` 실행 방법 안내
 - 실제로 읽고 적용한 서브모듈 스킬 목록

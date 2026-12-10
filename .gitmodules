@@ -34,3 +34,9 @@
 [submodule "skills/secops-agent-kit"]
 	path = skills/secops-agent-kit
 	url = https://github.com/AgentSecOps/SecOpsAgentKit.git
+[submodule "skills/mermaid-diagram-skill"]
+	path = skills/mermaid-diagram-skill
+	url = https://github.com/mgranberry/mermaid-diagram-skill.git
+[submodule "skills/pchuri-confluence-cli"]
+	path = skills/pchuri-confluence-cli
+	url = https://github.com/pchuri/confluence-cli.git

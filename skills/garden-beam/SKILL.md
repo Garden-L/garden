@@ -7,48 +7,44 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 
 이 스킬은 플레이북 묶음의 진입점이다. 기법·원칙 문서를 직접 복제하지 않고 `skills/` 아래 Git 서브모듈로 연결된 오픈소스 스킬을 상대 경로(`../<submodule>/.../SKILL.md`)로 호출해 조합한다.
 
-서브에이전트 프롬프트에는 이 파일이 있는 디렉터리의 절대 경로를 전달해 서브모듈 상대 경로를 해석할 수 있게 한다.
-
 ## Non-negotiables
 
-- 첫 메시지에서 사용자의 목표와 그 목표를 달성하는 최소 변경 범위를 먼저 짚고 시작한다. 서브에이전트 지시와 최종 보고도 목표에서 시작한다.
-- 서브에이전트를 지원하는 환경에서 하위 에이전트를 시작할 때는 지시의 첫 줄에 `Read <path>/worker.md before anything else.`를 둔다(`worker.md`가 있는 `garden-beam` 폴더의 절대 경로). 단일 에이전트 환경이면 메인 스레드에서 단계별로 직접 수행한다.
-- 플레이북을 실행할 때는 해당 `playbooks/<title>.md`의 단계를 할 일 목록에 먼저 등록한다.
-- 서브모듈 스킬은 현재 단계에 필요한 것만 선택적으로 읽는다. 답변에는 **실제로 읽고 판단에 영향을 준 서브모듈 스킬**과 그로 인해 달라진 선택만 적는다. 읽지 않은 스킬을 적용했다고 주장하지 않는다.
-- 모든 완료·통과 주장은 최신 명령 실행 출력을 확인한 뒤에만 한다(`../superpowers/skills/verification-before-completion/SKILL.md` 기준).
-- 실행 기록과 증거는 **작업 대상 프로젝트 루트**의 `docs/garden-beam/runs/<YYYY-MM-DD>-<task-slug>/`(또는 프로젝트 지정 경로)에 남긴다. Git 프로젝트라면 실행 전 `git rev-parse --git-path info/exclude`로 찾은 로컬 제외 파일에 해당 경로를 추가하고 `git check-ignore -v`로 확인한다(이미 추적 중인 파일은 별도 해제 필요). 읽기 전용 `investigation`은 실행 로그를 남길 때만 `runs/`를 생성한다.
-- 테스트·빌드를 실행할 때마다 `evidence/<nn>-<slug>.txt`에 **실행 명령어, 작업 디렉터리, 종료 코드, 표준 출력·표준 오류 전체**를 저장하고, 명령어와 결과가 한 화면에 보이는 캡처(`evidence/<nn>-<slug>.png`)도 함께 남긴다(CLI·헤드리스 등 화면 캡처가 불가능한 환경이면 텍스트 증거만 저장하고 `summary.md`에 사유를 적는다). 실패와 재실행은 각각 별도 파일로 보존하고, 단계별 요약과 증거 경로는 `summary.md`에 연결한다. 모든 로그·캡처의 비밀값은 `<REDACTED>`로 마스킹한다.
-- 커밋을 만들 때는 대상 프로젝트의 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`에 적힌 커밋 컨벤션을 먼저 따르고, 없으면 최근 `git log -n 10 --oneline` 스타일에 맞춘다.
-- 누락된 요구사항, 승인, 테스트 커버리지, 수용 기준을 임의로 지어내지 않는다. 진행할 수 없으면 미결 사항과 멈춘 이유를 명시한다.
-- **Build the Lever:** 작업 대상 프로젝트에서 반복되거나 다른 작업에서도 재사용할 검증·빌드·마이그레이션·자동화 작업은 매번 수작업 명령으로 때우지 말고, 태스크별 `runs/`가 아니라 프로젝트 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 한 번만 저장해 재사용한다.
-- **Encode Lessons in Structure:** 작업 대상 프로젝트에서 같은 지시나 실수를 두 번 이상 반복하게 되면 문서에 텍스트를 늘리지 말고, 그 프로젝트의 린트 규칙·타입 제약·CI 체크·스크립트로 고정한다.
+어떤 작업에서도 타협하지 않는 절대 규율이다.
+
+- **거짓·추측 금지:** 누락된 요구사항, 승인, 테스트 커버리지, 수용 기준을 임의로 지어내지 않는다. 진행할 수 없으면 미결 사항과 멈춘 이유를 명시한다. 서브모듈 스킬은 현재 단계에 필요한 것만 선택적으로 읽고, **실제로 읽고 판단에 영향을 준 스킬**만 답변에 적는다.
+- **완료 전 실행 검증:** 모든 완료·통과 주장은 최신 명령 실행 출력을 확인한 뒤에만 한다(`../superpowers/skills/verification-before-completion/SKILL.md` 기준).
+- **고위험·비가역 작업 전 승인:** 되돌릴 수 있는 탐색·테스트·로컬 코드 정리는 묻지 않고 진행하되, 강제 푸시·배포·데이터 삭제·외부 메시지 발송·범위가 모호한 큰 변경 전에는 멈추고 확인한다. 잘못된 전제나 불필요한 복잡도가 보이면 동조하지 말고 근거와 함께 거절 또는 대안을 제시한다.
+- **비밀값 마스킹:** 모든 로그·캡처·응답에서 비밀값·인증 정보는 `<REDACTED>`로 마스킹한다.
+- **목표·범위·단계 추적:** 첫 메시지, 서브에이전트 지시, 최종 보고에서 사용자의 목표와 최소 변경 범위를 먼저 짚는다. 플레이북 실행 시 해당 `playbooks/<title>.md`의 단계를 할 일 목록에 먼저 등록한다.
+- **실행 기록 및 증거 보존:** 작업 대상 프로젝트 루트의 `docs/garden-beam/runs/<YYYY-MM-DD>-<task-slug>/`(또는 지정 경로)에 실행 기록과 증거를 남기고 Git 추적에서 제외한다(읽기 전용 `investigation`은 로그를 남길 때만 생성). 구체적 파일명·제외 절차는 `## Runs & Evidence`를 따른다.
+
+## Runs & Evidence
+
+- **Git 로컬 제외:** 실행 전 `git rev-parse --git-path info/exclude`로 찾은 파일에 `runs/` 경로를 추가하고 `git check-ignore -v`로 확인한다(이미 추적 중인 파일은 별도 해제).
+- **증거 파일 형식:** 테스트·빌드마다 `evidence/<nn>-<slug>.txt`(명령어, 작업 디렉터리, 종료 코드, stdout/stderr 전체)와 한 화면 캡처(`evidence/<nn>-<slug>.png`, 불가 시 텍스트만 저장하고 `summary.md`에 사유 기록)를 남기며, 실패·재실행을 별도 파일로 보존해 `summary.md`에 연결한다.
 
 ## Principles
 
-- 코드에 로그를 추가·수정·정리할 때는 [logging](../logging/SKILL.md) 원칙을 기본으로 따른다.
+모든 작업에 공통으로 적용되는 공학 원칙이다.
 
-## Submodules
+- **Logging:** 코드에 로그를 추가·수정·정리할 때는 [logging](../logging/SKILL.md) 원칙을 기본으로 따른다.
+- **Build the Lever:** 앞으로 다른 작업에서도 반복 재사용할 검증·빌드·마이그레이션·자동화 스크립트만 프로젝트 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 저장한다. 특정 이슈 1건 확인용 **일회성 재현·임시 디버깅 스크립트는 공용 폴더에 넣지 말고 태스크별 `runs/` 폴더에 둔다**(영구 회귀 검증이 필요할 때만 테스트 스위트나 공용 스크립트로 승격). 비표준 프로젝트의 빌드·테스트 진입점을 파악해 기본 스크립트를 세우거나 반복 패턴을 추출할 때는 [extract-automation](../extract-automation/SKILL.md)을 따른다.
+- **Encode Lessons in Structure:** 작업 대상 프로젝트에서 같은 지시나 실수를 두 번 이상 반복하게 되면 문서에 텍스트를 늘리지 말고, 그 프로젝트의 린트 규칙·타입 제약·CI 체크·스크립트로 고정한다.
+- **낯선 코드 사전 탐색:** 코드의 암묵적 가정·보장·의존성이 불분명하면 수정 전에 [audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)으로 먼저 매핑한다.
+- **Mermaid 다이어그램:** 모듈 간 호출 흐름·의존성 변화(Before/After)·상태 전이·시스템 경계처럼 글만으로 파악이 어려운 구조 설명이나 산출물(`summary.md`, 명세, Reply)에만 선택적으로 사용한다. 작성 시 [mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md)의 문법·레이아웃·렌더링 검증(`render_mermaid.sh`, 실행 불가 환경이면 인용·예약어·세미콜론 등 문법 규칙 직접 점검)을 따른다.
+- **커밋 컨벤션 준수:** 커밋을 만들 때는 대상 프로젝트의 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`를 먼저 따르고, 없으면 최근 `git log -n 10 --oneline` 스타일에 맞춘다.
 
-`garden-beam`이 호출하는 외부 스킬은 모두 `../` 기준 아래 Git 서브모듈에 있다.
+## Shared Rules
 
-- `../refactoring-skills/skills/<name>/SKILL.md` — 코드 스멜 탐지, 의사결정 매트릭스, 리팩토링 기법 7종, GoF/아키텍처 패턴, 언어별 리뷰, SOLID/테스트 패턴
-- `../wondelai-skills/<name>/SKILL.md` — 테스트 없는 레거시 코드 안전망(`working-with-legacy-code`), 명명된 리팩토링(`refactoring-patterns`), 기술 부채 상환(`remove-technical-debt`), 클린 코드(`clean-code`)
-- `../mattpocock-skills/skills/<category>/<name>/SKILL.md` — 깊은 모듈 설계(`engineering/codebase-design`), 아키텍처 심화 탐색(`engineering/improve-codebase-architecture`), 도메인 모델링(`engineering/domain-modeling`), TDD(`engineering/tdd`), 요구사항·설계 쟁점 점검(`productivity/grill-me`)
-- `../addyosmani-agent-skills/skills/<name>/SKILL.md` — 가독성 단순화(`code-simplification`), 점진적 슬라이스 구현(`incremental-implementation`), 제거 및 마이그레이션(`deprecation-and-migration`)
-- `../superpowers/skills/<name>/SKILL.md` — 완료 검증 게이트(`verification-before-completion`), TDD 규율(`test-driven-development`), worktree 격리(`using-git-worktrees`), 체계적 디버깅(`systematic-debugging`)
-- `../trailofbits-skills/plugins/<plugin>/skills/<name>/SKILL.md` — 속성 기반 테스트(`property-based-testing`), 변경분 보안·회귀 분석(`differential-review`), 낯선 코드 컨텍스트 파악(`audit-context-building`)
-- `../document-specialist-skill/SKILL.md` — IEEE 830 SRS, PRD, SDD(arc42), OpenAPI, 문서 감사 및 역공학
-- `../agentic-sdlc-kit/skills/<name>/SKILL.md` — ISO/IEC/IEEE 29148 · EARS 요구사항 엔지니어링(`requirements-engineering`), 인수 검증(`acceptance-verification`), 상세 설계(`detailed-design`)
+플레이북 전반에 공통으로 적용되는 실행 규율이며, 각 플레이북은 작업 유형별 고유 규칙만 덧붙인다.
 
-## Autonomy
-
-- 되돌릴 수 있는 탐색·테스트·로컬 코드 정리는 묻지 않고 진행한다.
-- 강제 푸시, 배포, 데이터 삭제, 외부 메시지 발송처럼 되돌리기 어려운 작업이나 범위가 모호한 큰 변경 전에는 멈추고 확인한다.
-- 잘못된 전제나 불필요한 복잡도가 보이면 동조하지 말고 근거와 함께 거절 또는 대안을 제시한다.
+- **Git·Worktree 격리 및 마무리:** 현재 브랜치가 `main`(또는 공유 브랜치)이면 수정 전에 작업 브랜치(`fix/`, `feat/`, `refactor/<slug>`)부터 분리한다([using-git-worktrees](../superpowers/skills/using-git-worktrees/SKILL.md), [git-workflow-and-versioning](../addyosmani-agent-skills/skills/git-workflow-and-versioning/SKILL.md)). 완료 후 `<base>` 위로 리베이스해 `<base>`가 `main`(또는 공유 브랜치)이면 PR/승인을 거치고, 일반 작업 브랜치면 `--ff-only`로 선형 반영한 뒤 worktree를 정리한다([finishing-a-development-branch](../superpowers/skills/finishing-a-development-branch/SKILL.md)).
+- **TDD 선택 기준:** Red-Green-Refactor 테스트 규율이 핵심이면 [test-driven-development](../superpowers/skills/test-driven-development/SKILL.md), 경계·수직 슬라이스 설계가 핵심이면 [tdd](../mattpocock-skills/skills/engineering/tdd/SKILL.md)를 선택한다.
 
 ## Subagents
 
-- 리팩토링·탐색·검증을 서브에이전트에 위임할 때는 파일 포인터, 목표, 변경 허용 범위, 유지해야 할 동작 계약을 명시한다.
+- 서브에이전트를 지원하는 환경에서 하위 에이전트를 시작할 때는 지시의 첫 줄에 `Read <path>/worker.md before anything else.`를 둔다(`worker.md`가 있는 `garden-beam` 폴더의 절대 경로). 이 폴더의 절대 경로도 함께 전달해 서브모듈 상대 경로를 해석할 수 있게 한다(단일 에이전트 환경이면 메인 스레드에서 단계별로 직접 수행).
+- 리팩토링·탐색·검증을 위임할 때는 파일 포인터, 목표, 변경 허용 범위, 유지해야 할 동작 계약을 명시한다.
 - 서브에이전트가 만든 변경과 테스트 결과는 메인 스레드에서 직접 diff와 실행 출력으로 확인한다.
 
 ## Tools
@@ -63,9 +59,23 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - 모든 주장에는 실제 실행 결과 또는 관측한 파일 근거를 붙인다. 추측은 추측으로 표시한다.
 - 사용자가 직접 확인할 필요 없이 에이전트가 실행해 볼 수 있는 검증은 먼저 실행해 결과를 보고한다.
 
+## Submodules
+
+`garden-beam`이 호출하는 외부 스킬은 모두 `../` 기준 아래 Git 서브모듈에 있다.
+
+- `../refactoring-skills/skills/<name>/SKILL.md` — 코드 스멜 탐지, 의사결정 매트릭스, 리팩토링 기법 7종, GoF/아키텍처 패턴, 언어별 리뷰, SOLID/테스트 패턴
+- `../wondelai-skills/<name>/SKILL.md` — 테스트 없는 레거시 코드 안전망(`working-with-legacy-code`), 명명된 리팩토링(`refactoring-patterns`), 기술 부채 상환(`remove-technical-debt`), 클린 코드(`clean-code`)
+- `../mattpocock-skills/skills/<category>/<name>/SKILL.md` — 깊은 모듈 설계(`engineering/codebase-design`), 아키텍처 심화 탐색(`engineering/improve-codebase-architecture`), 도메인 모델링(`engineering/domain-modeling`), TDD(`engineering/tdd`), 요구사항·설계 쟁점 점검(`productivity/grill-me`)
+- `../addyosmani-agent-skills/skills/<name>/SKILL.md` — 가독성 단순화(`code-simplification`), 점진적 슬라이스 구현(`incremental-implementation`), 제거 및 마이그레이션(`deprecation-and-migration`)
+- `../superpowers/skills/<name>/SKILL.md` — 완료 검증 게이트(`verification-before-completion`), TDD 규율(`test-driven-development`), worktree 격리(`using-git-worktrees`), 체계적 디버깅(`systematic-debugging`)
+- `../trailofbits-skills/plugins/<plugin>/skills/<name>/SKILL.md` — 속성 기반 테스트(`property-based-testing`), 변경분 보안·회귀 분석(`differential-review`), 낯선 코드 컨텍스트 파악(`audit-context-building`)
+- `../document-specialist-skill/SKILL.md` — IEEE 830 SRS, PRD, SDD(arc42), OpenAPI, 문서 감사 및 역공학
+- `../agentic-sdlc-kit/skills/<name>/SKILL.md` — ISO/IEC/IEEE 29148 · EARS 요구사항 엔지니어링(`requirements-engineering`), 인수 검증(`acceptance-verification`), 상세 설계(`detailed-design`)
+- `../mermaid-diagram-skill/SKILL.md` — 개념 기반 Mermaid 다이어그램 설계, 문법 함정 방지 및 렌더링 검증
+
 ## Playbooks
 
-작업에 맞는 플레이북을 선택하고 `playbooks/<title>.md`를 연 뒤 단계들을 할 일 목록에 복사해 진행한다. `<title>`은 kebab-case다. 조사를 마친 뒤 수정이 필요하면 해당 플레이북으로 전환하고, 작업 도중 발견한 별도 결함·개선점은 현재 범위와 섞지 않고 분리해 기록한다.
+작업에 맞는 플레이북을 선택하고 `playbooks/<title>.md`를 연 뒤 단계들을 할 일 목록에 복사해 진행한다. `<title>`은 kebab-case다. 조사를 마친 뒤 수정이 필요하거나 작업 중 다른 플레이북으로 전환할 때는 **앞 단계에서 확보한 관측 사실·재현 근거·연관 테스트 목록을 그대로 인계해 중복 탐색을 건너뛴다.** 작업 도중 발견한 별도 결함·개선점은 현재 범위와 섞지 않고 분리해 기록한다.
 
 - `specification-artifacts` (`playbooks/specification-artifacts.md`) — 원본 요구사항에서 SRS(요구사항 명세)와 STS(시험 명세)를 추적성 있게 작성·점검할 때
 - `investigation` (`playbooks/investigation.md`) — 코드 수정 없이 원인·동작·구조·영향 범위를 조사해 보고할 때

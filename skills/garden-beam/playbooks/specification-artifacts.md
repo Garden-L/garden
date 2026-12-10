@@ -11,7 +11,7 @@
 
 ## 2. 요구사항 명세서(SRS) 작성
 
-- [requirements-engineering](../../agentic-sdlc-kit/skills/requirements-engineering/SKILL.md)(ISO/IEC/IEEE 29148 · EARS 표기법)과 [document-specialist-skill](../../document-specialist-skill/SKILL.md)(IEEE 830 SRS · 문서 감사 · 다이어그램)을 조합해 SRS를 작성한다. (제품 범위·기능 분해가 더 필요하면 [spec-driven-development](../../addyosmani-agent-skills/skills/spec-driven-development/SKILL.md)를 함께 참고한다.)
+- [requirements-engineering](../../agentic-sdlc-kit/skills/requirements-engineering/SKILL.md)(ISO/IEC/IEEE 29148 · EARS 표기법)과 [document-specialist-skill](../../document-specialist-skill/SKILL.md)(IEEE 830 SRS · 문서 감사 · 다이어그램)을 조합해 SRS를 작성한다. (제품 범위·기능 분해가 더 필요하면 [spec-driven-development](../../addyosmani-agent-skills/skills/spec-driven-development/SKILL.md)를, 시스템 경계·상태 전이 다이어그램은 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙을 따른다.)
 - **필수 규율:**
   - 원본의 각 의무가 SRS 요구사항 ID 또는 미결사항으로 누락 없이 이어지게 한다.
   - 각 요구사항에 출처와 **관찰 가능한 판단 조건**을 연결한다.
@@ -31,7 +31,7 @@
 
 - [document-specialist-skill](../../document-specialist-skill/SKILL.md)의 문서 감사 워크플로우(`skills/documentation-specialist/references/workflows/audit-workflow.md`)로 작성된 SRS/STS 자체의 누락·모순·형식 결함을 감사한다.
 - 원본 의무 ↔ SRS 요구사항 ↔ STS 시험 사례(또는 시험 공백) 간의 추적성을 점검한다.
-- 모든 미결사항에 대안 비교와 영향 분석이 있는지 확인하고, 누락이 있으면 [verification-before-completion](../../superpowers/skills/verification-before-completion/SKILL.md) 게이트에 따라 완료된 명세로 주장하지 않는다.
+- 모든 미결사항에 대안 비교와 영향 분석이 있는지 확인하고, 누락이 있으면 [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 검증 게이트에 따라 완료된 명세로 주장하지 않는다.
 - 문서 구조의 정합성만 확인했는지, 실제 승인/충족은 검토자 판단 영역임을 구분해 보고한다.
 
 ---
