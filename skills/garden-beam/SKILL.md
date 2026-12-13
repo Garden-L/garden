@@ -31,6 +31,7 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - **Build the Lever:** 앞으로 다른 작업에서도 반복 재사용할 검증·빌드·마이그레이션·자동화 스크립트만 프로젝트 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 저장한다. 특정 이슈 1건 확인용 **일회성 재현·임시 디버깅 스크립트는 공용 폴더에 넣지 말고 태스크별 `runs/` 폴더에 둔다**(영구 회귀 검증이 필요할 때만 테스트 스위트나 공용 스크립트로 승격). 비표준 프로젝트의 빌드·테스트 진입점을 파악해 기본 스크립트를 세우거나 반복 패턴을 추출할 때는 [extract-automation](../extract-automation/SKILL.md)을 따른다.
 - **Encode Lessons in Structure:** 작업 대상 프로젝트에서 같은 지시나 실수를 두 번 이상 반복하게 되면 문서에 텍스트를 늘리지 말고, 그 프로젝트의 린트 규칙·타입 제약·CI 체크·스크립트로 고정한다.
 - **낯선 코드 사전 탐색:** 코드의 암묵적 가정·보장·의존성이 불분명하면 수정 전에 [audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)으로 먼저 매핑한다.
+- **단일 단면 추정 금지 (연결 흐름·도달 가능성 검증):** 단일 파일이나 diff 조각만 보고 동작·결함을 단정하지 않는다. 입력 생성·검증(상류)부터 출력 소비·호출자(하류)까지 연결된 경로 전체를 추적해 실제 도달 가능성과 불변식을 확인한 뒤에만 판정하며, 저장소 밖 요인 등으로 끝까지 확인할 수 없으면 단정 대신 확인 질문이나 미확인 사실로 구분해 보고한다.
 - **Mermaid 다이어그램:** 모듈 간 호출 흐름·의존성 변화(Before/After)·상태 전이·시스템 경계처럼 글만으로 파악이 어려운 구조 설명이나 산출물(`summary.md`, 명세, Reply)에만 선택적으로 사용한다. 작성 시 [mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md)의 문법·레이아웃·렌더링 검증(`render_mermaid.sh`, 실행 불가 환경이면 인용·예약어·세미콜론 등 문법 규칙 직접 점검)을 따른다.
 - **커밋 컨벤션 준수:** 커밋을 만들 때는 대상 프로젝트의 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`를 먼저 따르고, 없으면 최근 `git log -n 10 --oneline` 스타일에 맞춘다.
 
