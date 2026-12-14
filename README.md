@@ -44,7 +44,7 @@ AI 코딩 에이전트(Codex, Claude Code, Antigravity, Gemini CLI, Cursor 등)�
 
 `garden-beam`을 제외한 `skills/` 아래 서브모듈을 각 원격 기본 브랜치로 갱신하고 스테이징한다.
 
-### 4. 구조 및 경로 검증
+### 4. 전체 스킬 검증
 
 ```bash
 bash scripts/validate-all-skills.sh
