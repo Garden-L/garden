@@ -11,7 +11,8 @@
 
 ## 2. 요구사항 명세서(SRS) 작성
 
-- [requirements-engineering](../../agentic-sdlc-kit/skills/requirements-engineering/SKILL.md)(ISO/IEC/IEEE 29148 · EARS 표기법)과 [document-specialist-skill](../../document-specialist-skill/SKILL.md)(IEEE 830 SRS · 문서 감사 · 다이어그램)을 조합해 SRS를 작성한다. (제품 범위·기능 분해가 더 필요하면 [spec-driven-development](../../addyosmani-agent-skills/skills/spec-driven-development/SKILL.md)를, 시스템 경계·상태 전이 다이어그램은 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙을 따른다.)
+- [requirements-engineering](../../agentic-sdlc-kit/skills/requirements-engineering/SKILL.md)(ISO/IEC/IEEE 29148 · EARS 표기법)과 [document-specialist-skill](../../document-specialist-skill/SKILL.md)(IEEE 830 SRS · 문서 감사 · 다이어그램)을 조합해 SRS를 작성한다(제품 범위·기능 분해가 더 필요하면 [spec-driven-development](../../addyosmani-agent-skills/skills/spec-driven-development/SKILL.md) 참고).
+- **흐름도 작성:** 단계·분기·예외·상태 전이가 있는 기능이라면 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙에 따라 **정상 흐름과 주요 예외·분기 경로를 담은 플로우차트(필요 시 시퀀스·상태 전이도)**를 함께 작성하고, 각 분기·단계가 요구사항 ID와 연결되게 적는다(단순 CRUD 등 흐름이 자명한 경우만 생략).
 - **필수 규율:**
   - 원본의 각 의무가 SRS 요구사항 ID 또는 미결사항으로 누락 없이 이어지게 한다.
   - 각 요구사항에 출처와 **관찰 가능한 판단 조건**을 연결한다.
@@ -23,6 +24,7 @@
 - [acceptance-verification](../../agentic-sdlc-kit/skills/acceptance-verification/SKILL.md)과 [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)(불변식·도메인 전체 검증이 필요하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md))을 참고해 요구사항별 관찰 가능한 통과 기준과 시험 사례를 작성한다.
 - **필수 규율:**
   - 요구사항마다 통과(Pass/Fail) 여부를 따로 판정할 수 있도록 시험 사례와 요구사항 ID를 연결한다.
+  - SRS 흐름도의 각 분기·예외 경로가 STS 시험 사례(또는 시험 공백)로 빠짐없이 이어지는지 확인한다.
   - 사례마다 사전 준비, 입력/동작, 순서, 관찰 지점, 기대 결과를 재현 가능하게 적는다.
   - 요구사항이 충돌하거나 기대 결과가 정해지지 않아 통과 기준을 세울 수 없는 부분은 **시험 공백**으로 표시한다(임의로 기대 결과를 지어내지 않는다).
   - 작성한 시험 사례는 계획이며, **실제 실행 결과로 제시하지 않는다.**

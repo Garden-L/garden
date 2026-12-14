@@ -16,6 +16,9 @@ brew install ankitpokhrel/jira-cli/jira-cli
 # 사내 Server / Data Center (PAT / bearer)
 ./scripts/jira-run.sh --add rnd --server https://jira.company.com --auth-type bearer --project PROJ
 
+# 읽기 전용 인스턴스 (쓰기 명령 무조건 차단: JIRA_READ_ONLY=true)
+./scripts/jira-run.sh --add prod-ro --server https://jira.company.com --auth-type bearer --project PROJ --read-only
+
 # Atlassian Cloud (API Token / basic)
 ./scripts/jira-run.sh --add cloud --server https://company.atlassian.net --auth-type basic --project PROJ
 

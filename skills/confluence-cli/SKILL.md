@@ -12,8 +12,7 @@ description: 여러 Confluence 홈페이지(Atlassian Cloud 및 사내 Server/Da
 ## 1. 다중 홈페이지 관리 및 설정·토큰 분리
 
 - 먼저 `scripts/install-confluence.sh`로 `confluence` 설치 여부를 확인하고, 미설치이거나 권한 제한으로 설치할 수 없으면 `Reply:`에 `scripts/install-confluence.sh` 실행 방법을 안내한다.
-- 작업을 시작할 때는 `scripts/confluence-run.sh --list`로 등록된 인스턴스, 도메인, API 경로, `.env` 존재 여부를 먼저 확인한다(새 인스턴스 등록·설치·환경변수 상세는 [README.md](README.md) 및 `scripts/confluence-run.sh --help` 참고).
-- Cloud는 `CONFLUENCE_API_PATH=/wiki/rest/api` + `CONFLUENCE_AUTH_TYPE=basic`, 사내 Server/DC는 `/rest/api` + `bearer`를 사용한다.
+- 작업을 시작할 때는 `scripts/confluence-run.sh --list`로 등록된 인스턴스, 도메인, API 경로, `.env` 존재 여부를 먼저 확인한다(새 인스턴스 등록·Cloud/Server 설정 차이는 [README.md](README.md) 및 `scripts/confluence-run.sh --help` 참고).
 
 ## 2. 대상 설정 선택 규칙 (애매하면 무조건 질문)
 
@@ -35,7 +34,7 @@ description: 여러 Confluence 홈페이지(Atlassian Cloud 및 사내 Server/Da
 
 - 변경 실행 후 `scripts/confluence-run.sh <instance-name> info <pageId> --format json` 또는 `read <pageId> --format markdown`으로 실제 반영 결과를 재조회해 확인한다.
 - `.env` 파일과 토큰 값은 절대 출력하지 않으며, 로그·증거의 토큰·비밀값은 `<REDACTED>`로 마스킹한다.
-- 상위 워크플로우(예: `garden-beam`)가 지정한 실행 기록·증거 경로가 있으면 그곳에 남기고, 단독 실행 시에는 비밀값 마스킹만 유지한다.
+- 상위 워크플로우가 지정한 실행 기록·증거 경로가 있으면 그곳에 남기고, 단독 실행 시에는 비밀값 마스킹만 유지한다.
 
 ---
 

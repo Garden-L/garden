@@ -14,7 +14,7 @@ usage() {
   cat <<'EOF'
 Usage:
   jira-run.sh --list
-  jira-run.sh --add <instance-name> [--server <url>] [--auth-type <basic|bearer>] [--project <key>] [--board <name>] [--template] [--config-dir <path>] [--force]
+  jira-run.sh --add <instance-name> [--server <url>] [--auth-type <basic|bearer>] [--project <key>] [--board <name>] [--read-only] [--template] [--config-dir <path>] [--force]
   jira-run.sh <instance-name> <jira-args...>
 
 Config Search Order:
@@ -29,6 +29,7 @@ Options:
   --auth-type <basic|bearer> 인증 방식 지정 (Cloud/ID+PW: basic, 사내 PAT: bearer)
   --project <key>            기본 Jira 프로젝트 키 (jira init 프로젝트 목록을 건너뜀)
   --board <name>             기본 보드 이름
+  --read-only                읽기 전용 모드 활성화 (JIRA_READ_ONLY=true)
   --template                 jira init 대신 빈 템플릿 YAML 파일 생성 (--add와 함께 사용)
   --config-dir <path>        별도 설정 디렉터리에 저장 (--add와 함께 사용)
   --force                    기존 설정 파일(.yml, .env) 덮어쓰기 허용 (--add와 함께 사용)
@@ -36,6 +37,7 @@ Options:
 
 Examples:
   jira-run.sh --add rnd --server https://jira.company.com --auth-type bearer --project PROJ
+  jira-run.sh --add prod-ro --server https://jira.company.com --auth-type bearer --project PROJ --read-only
   jira-run.sh --add cloud --server https://company.atlassian.net --auth-type basic --project PROJ
   jira-run.sh --list
   jira-run.sh rnd me
@@ -100,7 +102,7 @@ add_config() {
   shift
   validate_instance_name "$instance_name"
 
-  local server_url="" auth_type="" project_key="" board_name="" use_template=0 force=0 config_dir=""
+  local server_url="" auth_type="" project_key="" board_name="" read_only="false" use_template=0 force=0 config_dir=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --server)
@@ -130,6 +132,7 @@ add_config() {
         [[ -n "$board_name" ]] || { echo "오류: --board 뒤에 보드 이름을 지정하세요." >&2; exit 1; }
         shift
         ;;
+      --read-only) read_only="true"; shift ;;
       --template) use_template=1; shift ;;
       --config-dir)
         shift
@@ -186,10 +189,17 @@ add_config() {
     exit 1
   fi
 
-  if [[ -n "$token" ]]; then
-    printf 'JIRA_API_TOKEN=%q\nJIRA_AUTH_TYPE=%q\n' "$token" "$auth_type" > "$env_file"
+  if [[ -n "$token" || "$read_only" == "true" ]]; then
+    {
+      if [[ -n "$token" ]]; then
+        printf 'JIRA_API_TOKEN=%q\nJIRA_AUTH_TYPE=%q\n' "$token" "$auth_type"
+      fi
+      if [[ "$read_only" == "true" ]]; then
+        printf 'JIRA_READ_ONLY=true\n'
+      fi
+    } > "$env_file"
     chmod 600 "$env_file"
-    echo "인스턴스 토큰 파일을 생성했습니다: $env_file"
+    echo "인스턴스 환경 파일을 생성했습니다: $env_file"
   fi
 
   if (( use_template == 1 )); then
@@ -267,12 +277,73 @@ fi
 
 config_file="$resolved_dir/${instance_name}.yml"
 env_file="$resolved_dir/${instance_name}.env"
+outer_read_only="${JIRA_READ_ONLY:-}"
 
 if [[ -f "$env_file" ]]; then
   set -a
   # shellcheck disable=SC1090
   source "$env_file"
   set +a
+fi
+
+is_read_only_allowed() {
+  local -a pos=()
+  local skip_next=0 has_help=0 arg
+  for arg in "$@"; do
+    if (( skip_next == 1 )); then
+      skip_next=0
+      continue
+    fi
+    case "$arg" in
+      -h|--help|--version|-v)
+        has_help=1
+        ;;
+      -c|--config|-p|--project|-b|--board)
+        skip_next=1
+        ;;
+      -*)
+        ;;
+      *)
+        pos+=("$arg")
+        ;;
+    esac
+  done
+
+  local cmd1="${pos[0]:-}" cmd2="${pos[1]:-}"
+  if [[ -z "$cmd1" ]]; then
+    (( has_help == 1 ))
+    return
+  fi
+  case "$cmd1" in
+    help|version|me|open|serverinfo)
+      return 0
+      ;;
+    board|project|release)
+      [[ -z "$cmd2" || "$cmd2" == "list" || "$cmd2" == "ls" || "$cmd2" == "help" ]] && return 0
+      (( has_help == 1 )) && [[ -z "$cmd2" ]] && return 0
+      return 1
+      ;;
+    issue)
+      [[ "$cmd2" == "list" || "$cmd2" == "ls" || "$cmd2" == "view" || "$cmd2" == "help" ]] && return 0
+      (( has_help == 1 )) && [[ -z "$cmd2" ]] && return 0
+      return 1
+      ;;
+    epic|sprint)
+      [[ "$cmd2" == "list" || "$cmd2" == "ls" || "$cmd2" == "help" ]] && return 0
+      (( has_help == 1 )) && [[ -z "$cmd2" ]] && return 0
+      return 1
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+if [[ "$outer_read_only" == "true" || "${JIRA_READ_ONLY:-false}" == "true" ]]; then
+  if ! is_read_only_allowed "$@"; then
+    echo "오류: JIRA_READ_ONLY=true 설정으로 인해 읽기 전용 외 명령('$*')이 차단되었습니다." >&2
+    exit 1
+  fi
 fi
 
 if ! command -v jira >/dev/null 2>&1; then

@@ -16,12 +16,11 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - **고위험·비가역 작업 전 승인:** 되돌릴 수 있는 탐색·테스트·로컬 코드 정리는 묻지 않고 진행하되, 강제 푸시·배포·데이터 삭제·외부 메시지 발송·범위가 모호한 큰 변경 전에는 멈추고 확인한다. 잘못된 전제나 불필요한 복잡도가 보이면 동조하지 말고 근거와 함께 거절 또는 대안을 제시한다.
 - **비밀값 마스킹:** 모든 로그·캡처·응답에서 비밀값·인증 정보는 `<REDACTED>`로 마스킹한다.
 - **목표·범위·단계 추적:** 첫 메시지, 서브에이전트 지시, 최종 보고에서 사용자의 목표와 최소 변경 범위를 먼저 짚는다. 플레이북 실행 시 해당 `playbooks/<title>.md`의 단계를 할 일 목록에 먼저 등록한다.
-- **실행 기록 및 증거 보존:** 작업 대상 프로젝트 루트의 `docs/garden-beam/runs/<YYYY-MM-DD>-<task-slug>/`(또는 지정 경로)에 실행 기록과 증거를 남기고 Git 추적에서 제외한다(읽기 전용 `investigation`은 로그를 남길 때만 생성). 구체적 파일명·제외 절차는 `## Runs & Evidence`를 따른다.
+- **실행 기록 및 증거 보존:** `## Runs & Evidence` 기준에 따라 실행 기록과 증거를 남기고 Git 추적에서 제외한다(읽기 전용 `investigation`은 로그를 남길 때만 생성).
 
 ## Runs & Evidence
 
-- **Git 로컬 제외:** 실행 전 `git rev-parse --git-path info/exclude`로 찾은 파일에 `runs/` 경로를 추가하고 `git check-ignore -v`로 확인한다(이미 추적 중인 파일은 별도 해제).
-- **증거 파일 형식:** 테스트·빌드마다 `evidence/<nn>-<slug>.txt`(명령어, 작업 디렉터리, 종료 코드, stdout/stderr 전체)와 한 화면 캡처(`evidence/<nn>-<slug>.png`, 불가 시 텍스트만 저장하고 `summary.md`에 사유 기록)를 남기며, 실패·재실행을 별도 파일로 보존해 `summary.md`에 연결한다.
+- **저장 경로 및 원칙:** `garden-beam` 작업의 실행 기록과 결과 파일은 작업 대상 프로젝트 루트의 `docs/garden-beam/runs/<YYYY-MM-DD>-<task-slug>/`(또는 지정 경로)에 둔다. 결과 파일은 한 폴더에 평면으로 쌓지 말고 `summary.md` 요약 표를 진입점으로 `evidence/<대주제>/` 아래에 구조화해 정리하며, 파일명·`.png` 저장 조건·비밀값 마스킹·Git 로컬 제외 절차는 [evidence-logging](../evidence-logging/SKILL.md)를 따른다.
 
 ## Principles
 
@@ -31,7 +30,7 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - **Build the Lever:** 앞으로 다른 작업에서도 반복 재사용할 검증·빌드·마이그레이션·자동화 스크립트만 프로젝트 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 저장한다. 특정 이슈 1건 확인용 **일회성 재현·임시 디버깅 스크립트는 공용 폴더에 넣지 말고 태스크별 `runs/` 폴더에 둔다**(영구 회귀 검증이 필요할 때만 테스트 스위트나 공용 스크립트로 승격). 비표준 프로젝트의 빌드·테스트 진입점을 파악해 기본 스크립트를 세우거나 반복 패턴을 추출할 때는 [extract-automation](../extract-automation/SKILL.md)을 따른다.
 - **Encode Lessons in Structure:** 작업 대상 프로젝트에서 같은 지시나 실수를 두 번 이상 반복하게 되면 문서에 텍스트를 늘리지 말고, 그 프로젝트의 린트 규칙·타입 제약·CI 체크·스크립트로 고정한다.
 - **낯선 코드 사전 탐색:** 코드의 암묵적 가정·보장·의존성이 불분명하면 수정 전에 [audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)으로 먼저 매핑한다.
-- **단일 단면 추정 금지 (연결 흐름·도달 가능성 검증):** 단일 파일이나 diff 조각만 보고 동작·결함을 단정하지 않는다. 입력 생성·검증(상류)부터 출력 소비·호출자(하류)까지 연결된 경로 전체를 추적해 실제 도달 가능성과 불변식을 확인한 뒤에만 판정하며, 저장소 밖 요인 등으로 끝까지 확인할 수 없으면 단정 대신 확인 질문이나 미확인 사실로 구분해 보고한다.
+- **단일 단면 추정 금지 (연결 흐름·도달 가능성 검증):** 단일 파일이나 diff 조각만 보고 동작·결함을 단정하지 않는다. 입력 생성·검증(상류)부터 출력 소비·호출자(하류)까지 연결된 경로 전체를 추적하고 필요 시 [hypothesis-verification](../hypothesis-verification/SKILL.md)로 실제 진입점 테스트와 상·하류 역추적을 수행해 실증·반증한 뒤에만 판정하며, 끝까지 확인할 수 없으면 단정 대신 확인 질문이나 미확인 사실로 구분해 보고한다.
 - **Mermaid 다이어그램:** 모듈 간 호출 흐름·의존성 변화(Before/After)·상태 전이·시스템 경계처럼 글만으로 파악이 어려운 구조 설명이나 산출물(`summary.md`, 명세, Reply)에만 선택적으로 사용한다. 작성 시 [mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md)의 문법·레이아웃·렌더링 검증(`render_mermaid.sh`, 실행 불가 환경이면 인용·예약어·세미콜론 등 문법 규칙 직접 점검)을 따른다.
 - **커밋 컨벤션 준수:** 커밋을 만들 때는 대상 프로젝트의 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`를 먼저 따르고, 없으면 최근 `git log -n 10 --oneline` 스타일에 맞춘다.
 
@@ -39,7 +38,7 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 
 플레이북 전반에 공통으로 적용되는 실행 규율이며, 각 플레이북은 작업 유형별 고유 규칙만 덧붙인다.
 
-- **Git·Worktree 격리 및 마무리:** 현재 브랜치가 `main`(또는 공유 브랜치)이면 수정 전에 작업 브랜치(`fix/`, `feat/`, `refactor/<slug>`)부터 분리한다([using-git-worktrees](../superpowers/skills/using-git-worktrees/SKILL.md), [git-workflow-and-versioning](../addyosmani-agent-skills/skills/git-workflow-and-versioning/SKILL.md)). 완료 후 `<base>` 위로 리베이스해 `<base>`가 `main`(또는 공유 브랜치)이면 PR/승인을 거치고, 일반 작업 브랜치면 `--ff-only`로 선형 반영한 뒤 worktree를 정리한다([finishing-a-development-branch](../superpowers/skills/finishing-a-development-branch/SKILL.md)).
+- **Git·Worktree 격리 및 마무리:** 현재 브랜치가 `main`(또는 공유 브랜치)이면 수정 전에 작업 브랜치(`fix/`, `feat/`, `refactor/<slug>`)부터 분리한다([using-git-worktrees](../superpowers/skills/using-git-worktrees/SKILL.md), [git-workflow-and-versioning](../addyosmani-agent-skills/skills/git-workflow-and-versioning/SKILL.md)). 아직 `<base>`(`main`)에 머지되지 않은 작업 브랜치 안에서 이전 커밋의 오류·누락·리뷰 피드백을 보완할 때는 새 `fix:` 커밋을 쌓지 않고 `git commit --fixup <대상_커밋>`(또는 `--amend`)을 사용한다(이미 리뷰 중인 PR/MR은 리뷰 도중 히스토리를 덮어쓰지 않고 보완 커밋을 유지). 완료 후 `<base>` 위로 리베이스(`--autosquash`로 `fixup!` 정리 포함, Squash Merge 저장소는 제외)한 뒤 `<base>`가 `main`(또는 공유 브랜치)이면 PR/승인을 거치고, 일반 작업 브랜치면 `--ff-only`로 선형 반영한 뒤 worktree를 정리한다([finishing-a-development-branch](../superpowers/skills/finishing-a-development-branch/SKILL.md)).
 - **TDD 선택 기준:** Red-Green-Refactor 테스트 규율이 핵심이면 [test-driven-development](../superpowers/skills/test-driven-development/SKILL.md), 경계·수직 슬라이스 설계가 핵심이면 [tdd](../mattpocock-skills/skills/engineering/tdd/SKILL.md)를 선택한다.
 
 ## Subagents
@@ -59,6 +58,7 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - 군더더기 없이 짧고 명확한 문장으로 쓴다.
 - 모든 주장에는 실제 실행 결과 또는 관측한 파일 근거를 붙인다. 추측은 추측으로 표시한다.
 - 사용자가 직접 확인할 필요 없이 에이전트가 실행해 볼 수 있는 검증은 먼저 실행해 결과를 보고한다.
+- 생성·수정한 결과 파일과 실행 증거(`summary.md`, `evidence/<대주제>/` 등)는 역할·대주제별로 구조화해 경로와 함께 보고한다.
 
 ## Submodules
 

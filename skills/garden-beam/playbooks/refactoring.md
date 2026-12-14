@@ -57,7 +57,7 @@
 [refactoring-decision-matrix](../../refactoring-skills/skills/refactoring-decision-matrix/SKILL.md)와 [refactoring-patterns](../../wondelai-skills/refactoring-patterns/SKILL.md)를 기준으로 한 번에 한 가지 변환만 적용하고, 매 단계마다 동작 고정 테스트를 통과 상태로 유지한다. 테스트가 실패하면 디버깅으로 끌지 말고 직전 통과 상태로 되돌린 뒤 더 작은 단계로 나눈다.
 
 - **진단된 스멜에 맞는 기법만 선택적으로 읽는다:** 메서드·중복([refactor-composing-methods](../../refactoring-skills/skills/refactor-composing-methods/SKILL.md)), 책임 이동([refactor-moving-features](../../refactoring-skills/skills/refactor-moving-features/SKILL.md)), 데이터 구조([refactor-organizing-data](../../refactoring-skills/skills/refactor-organizing-data/SKILL.md)), 조건문([refactor-simplifying-conditionals](../../refactoring-skills/skills/refactor-simplifying-conditionals/SKILL.md)), 시그니처([refactor-simplifying-method-calls](../../refactoring-skills/skills/refactor-simplifying-method-calls/SKILL.md)), 일반화([refactor-generalization](../../refactoring-skills/skills/refactor-generalization/SKILL.md)), 함수형([refactor-functional-patterns](../../refactoring-skills/skills/refactor-functional-patterns/SKILL.md)).
-- **가독성·점진적 실행:** [code-simplification](../../addyosmani-agent-skills/skills/code-simplification/SKILL.md)과 [clean-code](../../wondelai-skills/clean-code/SKILL.md) 기준으로 중첩·표현을 평탄화하고 고수준→저수준 하향식(Stepdown) 서술 순서로 맞춘다. 함수를 잘게 쪼개 시선 점프만 늘리지 말고, 불필요한 단일 호출 래퍼·점프는 과감히 인라인한다. 작업은 [incremental-implementation](../../addyosmani-agent-skills/skills/incremental-implementation/SKILL.md)의 얇은 슬라이스(수정 → 테스트 → 검증) 리듬으로 진행한다.
+- **가독성·점진적 실행:** [code-simplification](../../addyosmani-agent-skills/skills/code-simplification/SKILL.md) 기준으로 중첩·표현을 평탄화하고 고수준→저수준 하향식(Stepdown) 서술 순서로 맞추며, 시선 점프만 늘리는 과도한 쪼개기를 피한다. 작업은 [incremental-implementation](../../addyosmani-agent-skills/skills/incremental-implementation/SKILL.md)의 얇은 슬라이스 리듬으로 진행한다.
 - **API/시그니처 변경 시:** 모든 호출자를 같은 웨이브에서 마이그레이션하고 이전 경로를 즉시 삭제한다. 호환용 임시 래퍼나 구·신 병렬 경로를 남기지 않는다. 이름 변경 후에는 문자열·문서·역참조까지 직접 검색해 확인한다.
 - **브랜치 분리 및 워크트리 격리:** [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 규율에 따라 수정 전 `refactor/<slug>` 브랜치부터 분리한다. (여러 파일 그룹을 병렬로 나눌 때만 [refactor](../../refactoring-skills/skills/refactor/SKILL.md)의 파일 격리 매트릭스를 함께 적용한다.)
 
@@ -76,13 +76,13 @@
 ## 9. 커밋·리베이스 및 브랜치 마무리
 
 - 커밋은 빼기 → 구조 재편 → 후속 정리 순의 원자적 커밋으로 나누어 각 단계가 테스트 통과 상태를 유지하게 한다.
-- 이후 리베이스·PR/`--ff-only`·worktree 정리는 [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 마무리 규율을 따른다.
+- 각 단계 커밋의 보완(`fixup!`) 정리와 리베이스·PR/`--ff-only`·worktree 마무리는 [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 마무리 규율을 따른다.
 
 ---
 
 **Reply:**
 - 변경된 구조와 이전 구조의 차이 (구조 재편 시 필요하면 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙으로 Before/After 비교 포함)
-- 동작 고정 테스트(기존/추가)와 동치성·불변 검증 실행 결과 및 저장된 `evidence/` 경로
+- 동작 고정 테스트(기존/추가)와 동치성·불변 검증 실행 결과
 - 코드를 읽는 사람의 인지 부하 변화
 - 실제로 읽고 적용한 서브모듈 스킬 목록과 그로 인해 달라진 선택
 - 반영된 내용과 되돌린 내용 (신규 동작 추가 없음)

@@ -33,7 +33,7 @@ description: 여러 GitHub 홈페이지(github.com 및 사내 GHES)를 구분해
 
 - 변경 실행 후 `scripts/gh-run.sh <instance-name> pr view <NUM> --json state,url` 또는 `issue view` 등으로 실제 반영 결과를 재조회해 확인한다.
 - `.env` 파일과 토큰 값은 절대 출력하지 않으며, 로그·증거의 토큰·비밀값은 `<REDACTED>`로 마스킹한다.
-- 상위 워크플로우(예: `garden-beam`)가 지정한 실행 기록·증거 경로가 있으면 그곳에 남기고, 단독 실행 시에는 비밀값 마스킹만 유지한다.
+- 상위 워크플로우가 지정한 실행 기록·증거 경로가 있으면 그곳에 남기고, 단독 실행 시에는 비밀값 마스킹만 유지한다.
 
 ---
 

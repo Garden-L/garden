@@ -22,8 +22,7 @@ description: 프로젝트 루트에 AGENTS.md가 없으면 Git 추적에서 제�
 저장소 파일을 직접 읽고 검증해 사실만 수집한다.
 
 1. **빌드·테스트·린트·실행 스크립트 경로:**
-   - **① CI 설정**(`.github/workflows/*`, `.gitlab-ci.yml`, `Jenkinsfile`) **② 태스크·빌드 파일**(`Makefile`, `justfile`, `package.json`, `pyproject.toml`, `Cargo.toml`, `CMakeLists.txt`, `scripts/`) **③ 컨테이너·환경**(`Dockerfile`, `docker-compose*`, `.env.example`, `README`) 순으로 읽는다.
-   - 비표준 빌드라 바로 실행이 안 되거나 반복용 스크립트가 없으면 [extract-automation](../extract-automation/SKILL.md)을 따라 원시 명령을 확인하고 재사용 스크립트부터 만든다.
+   - 표준 설정(`package.json`, `pyproject.toml`, `Cargo.toml` 등)을 먼저 확인하고, 비표준 빌드·테스트 구조이거나 실행 방법이 불분명하면 [extract-automation](../extract-automation/SKILL.md)(`## 1`) 순서로 CI·빌드·환경 설정을 역추적해 기본 실행 스크립트부터 확보한다.
    - `AGENTS.md`에 적을 스크립트·명령은 **최소 1회 직접 실행 또는 `--help`/dry-run으로 유효성을 확인한 것만** 남긴다.
 2. **커밋·브랜치 규칙:**
    - `.commitlintrc*`, `.husky/`, PR/이슈 템플릿, `CONTRIBUTING.md`를 먼저 확인하고, 없으면 최근 `git log -n 10 --oneline`으로 실제 커밋 스타일을 파악한다.
@@ -39,20 +38,13 @@ description: 프로젝트 루트에 AGENTS.md가 없으면 Git 추적에서 제�
 - **모호한 진입점 확정:** 빌드·테스트 스크립트 후보가 여러 개여서 기본 진입점이 불분명할 때 어떤 것을 기본으로 쓸지 확인한다.
 - 사용자가 제공한 규칙·참조물은 전체 본문을 옮겨 적지 말고 **핵심 규칙 요약 + 참조 경로/링크 포인터** 형태로만 반영한다.
 
-## 4. `AGENTS.md` 작성 및 보완 원칙 (중복·반복 제거)
+## 4. `AGENTS.md` 작성 및 보완 원칙 (목표 150줄 이내)
 
-[writing-for-agents](../mattpocock-skills/skills/productivity/writing-for-agents/SKILL.md) 원칙에 따라 `AGENTS.md` 자체가 비대해지거나 다른 설정 파일과 중복되지 않게 작성한다(목표 150줄 이내).
+[writing-for-agents](../mattpocock-skills/skills/productivity/writing-for-agents/SKILL.md) 원칙에 따라 `AGENTS.md`가 비대해지거나 기존 설정 파일과 겹치지 않게 작성한다.
 
-- **긴 절차 대신 스크립트 경로·진입점 포인터:** 여러 줄짜리 빌드·테스트 명령을 `AGENTS.md`에 복붙하지 말고, AI가 바로 참조·실행할 **스크립트 경로(`scripts/build.sh`, `scripts/test.sh` 등)나 태스크 타깃(`make test`, `pnpm test`)** 만 적는다.
-- **중복 기재 금지:** `.commitlintrc*`나 `package.json` 전체 내용을 옮겨 적지 말고 핵심 규칙 1~2줄과 원본 파일 경로 포인터만 남긴다.
-- **포함할 핵심 섹션:**
-  - 프로젝트 한 줄 요약 및 핵심 디렉터리
-  - 참조할 빌드·테스트·린트 스크립트 경로와 실행 진입점
-  - 커밋·브랜치 규칙 (원본 설정 경로 + 핵심 포맷)
-  - 참조 문서·외부 링크 포인터 (사용자가 지정한 문서·스펙·위키·Jira 키 등)
-  - 비표준 환경 주의점, 수정 금지·주의 영역, 사용자 추가 규칙
-- **빼야 할 내용:** 일반론("클린 코드를 작성하라"), 전체 파일 트리 덤프, 비밀값/토큰(필요 시 변수명만 기재).
-- **타 에이전트 포인터 충돌 방지:** 프로젝트에 `CLAUDE.md` 등 다른 에이전트 진입 파일이 이미 있거나 함께 쓰면 규칙을 중복 복붙하지 않고 `@AGENTS.md` 포인터 형태로만 연결한다(신규 생성 시 필요하면 함께 `info/exclude`에 추가).
+- **포함할 핵심 섹션:** 프로젝트 한 줄 요약 및 핵심 디렉터리, 참조할 빌드·테스트·린트 진입점(`scripts/build.sh`, `make test` 등), 커밋·브랜치 규칙(설정 경로 + 핵심 포맷), 참조 문서·외부 링크 포인터(위키·스펙·Jira 키 등), 비표준 환경 주의점 및 사용자 추가 규칙.
+- **중복·노이즈 금지:** 긴 절차·`.commitlintrc*`·`package.json` 전체 내용을 복붙하지 말고 포인터만 남긴다. 일반론("클린 코드 작성"), 전체 파일 트리, 비밀값·토큰은 적지 않는다.
+- **타 에이전트 포인터 연결:** `CLAUDE.md` 등 다른 진입 파일이 함께 있으면 규칙을 복제하지 않고 `@AGENTS.md` 포인터로만 연결한다(신규 생성 시 필요하면 함께 `info/exclude`에 추가).
 - **보완 모드(기존 `AGENTS.md` 존재 시):** 중복·장황한 설명은 정리하되, 기존 규칙과 충돌하는 부분은 임의로 삭제하지 말고 이유를 보고한 뒤 최신 정보로 갱신한다.
 
 ## 5. 검증
