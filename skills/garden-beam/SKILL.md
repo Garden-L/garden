@@ -24,15 +24,21 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 
 ## Principles
 
-모든 작업에 공통으로 적용되는 공학 원칙이다.
+원칙들을 읽으세요. 각 항목에는 적용 시점이 명시되어 있으며, 필요할 때 자유롭게 적용하되 자세한 기준은 표시된 경로의 문서를 열어 확인하세요.
 
-- **Logging:** 코드에 로그를 추가·수정·정리할 때는 [logging](../logging/SKILL.md) 원칙을 기본으로 따른다.
-- **Build the Lever:** 앞으로 다른 작업에서도 반복 재사용할 검증·빌드·마이그레이션·자동화 스크립트만 프로젝트 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 저장한다. 특정 이슈 1건 확인용 **일회성 재현·임시 디버깅 스크립트는 공용 폴더에 넣지 말고 태스크별 `runs/` 폴더에 둔다**(영구 회귀 검증이 필요할 때만 테스트 스위트나 공용 스크립트로 승격). 비표준 프로젝트의 빌드·테스트 진입점을 파악해 기본 스크립트를 세우거나 반복 패턴을 추출할 때는 [extract-automation](../extract-automation/SKILL.md)을 따른다.
-- **Encode Lessons in Structure:** 작업 대상 프로젝트에서 같은 지시나 실수를 두 번 이상 반복하게 되면 문서에 텍스트를 늘리지 말고, 그 프로젝트의 린트 규칙·타입 제약·CI 체크·스크립트로 고정한다.
-- **낯선 코드 사전 탐색:** 코드의 암묵적 가정·보장·의존성이 불분명하면 수정 전에 [audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)으로 먼저 매핑한다.
-- **단일 단면 추정 금지 (연결 흐름·도달 가능성 검증):** 단일 파일이나 diff 조각만 보고 동작·결함을 단정하지 않는다. 입력 생성·검증(상류)부터 출력 소비·호출자(하류)까지 연결된 경로 전체를 추적하고 필요 시 [hypothesis-verification](../hypothesis-verification/SKILL.md)로 실제 진입점 테스트와 상·하류 역추적을 수행해 실증·반증한 뒤에만 판정하며, 끝까지 확인할 수 없으면 단정 대신 확인 질문이나 미확인 사실로 구분해 보고한다.
-- **Mermaid 다이어그램:** 모듈 간 호출 흐름·의존성 변화(Before/After)·상태 전이·시스템 경계처럼 글만으로 파악이 어려운 구조 설명이나 산출물(`summary.md`, 명세, Reply)에만 선택적으로 사용한다. 작성 시 [mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md)의 문법·레이아웃·렌더링 검증(`render_mermaid.sh`, 실행 불가 환경이면 인용·예약어·세미콜론 등 문법 규칙 직접 점검)을 따른다.
-- **커밋 컨벤션 준수:** 커밋을 만들 때는 대상 프로젝트의 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`를 먼저 따르고, 없으면 최근 `git log -n 10 --oneline` 스타일에 맞춘다.
+### 설계·판단
+
+- **[audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md).** 낯선 코드나 변경 영향 범위를 파악할 때 적용한다. 코드의 암묵적 가정·보장·의존성을 먼저 매핑하고, 구조를 모른 채 추측으로 수정하지 않는다.
+- **[hypothesis-verification](../hypothesis-verification/SKILL.md).** 동작·결함 원인을 판정할 때 적용한다. 상·하류 연결 경로 추적과 실제 진입점 테스트로 실증·반증하고, 단일 파일이나 diff 조각만 보고 단정하지 않는다.
+- **[state-boundary-safety](../state-boundary-safety/SKILL.md).** 비동기·캐시·세션·설정·외부 서비스처럼 상태가 준비·만료·복구되는 흐름을 다룰 때 적용한다. 상태 경계마다 의도한 동작을 분명히 정하고, 준비 전·만료 상태를 유효 값이나 장애와 섞지 않는다.
+
+### 구현·규칙
+
+- **[logging](../logging/SKILL.md).** 코드에 로그를 추가·수정·정리할 때 적용한다. 추적 가능한 실행 근거를 남기고, 민감 정보 노출이나 무분별한 디버그 로그를 방치하지 않는다.
+- **Build the Lever** ([extract-automation](../extract-automation/SKILL.md)). 반복 작업이나 비표준 빌드·테스트 진입점을 다룰 때 적용한다. 재사용할 검증·자동화만 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 남기고, 일회성 디버깅 스크립트를 공용 폴더에 쌓지 않는다(`runs/` 사용).
+- **Encode Lessons in Structure.** 같은 실수나 지시가 두 번 이상 반복될 때 적용한다. 프로젝트의 린트·타입 제약·CI 체크·스크립트로 재발을 막고, 문서에 주의 문구만 덧붙여 두지 않는다.
+- **[mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md).** 글만으로 파악하기 어려운 호출 흐름·의존성 변화(Before/After)·상태 전이를 설명할 때 적용한다. 검증된 다이어그램(`render_mermaid.sh` 또는 직접 점검)으로 구조를 명확히 전달하고, 문법 오류나 불필요한 장식 다이어그램을 남기지 않는다.
+- **커밋 컨벤션 준수.** 커밋을 새로 작성할 때 적용한다. 대상 프로젝트의 기존 규약(`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`, 없으면 최근 `git log -n 10 --oneline`)에 맞추고, 임의의 커밋 형식을 섞지 않는다.
 
 ## Shared Rules
 

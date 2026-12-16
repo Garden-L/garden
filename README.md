@@ -14,7 +14,7 @@ AI 코딩 에이전트(Codex, Claude Code, Antigravity, Gemini CLI, Cursor 등)�
 
 ## 공용 스킬 (`skills/`)
 
-- **개발·진단·자동화:** [`project-agents-setup`](skills/project-agents-setup/SKILL.md), [`extract-automation`](skills/extract-automation/SKILL.md), [`explain-code`](skills/explain-code/SKILL.md), [`logging`](skills/logging/SKILL.md), [`evidence-logging`](skills/evidence-logging/SKILL.md), [`hypothesis-verification`](skills/hypothesis-verification/SKILL.md), [`benchmark`](skills/benchmark/SKILL.md), [`ci-debug`](skills/ci-debug/SKILL.md), [`pr-review`](skills/pr-review/SKILL.md), [`analysis-dlt`](skills/analysis-dlt/SKILL.md), [`analysis-pcap`](skills/analysis-pcap/SKILL.md)
+- **개발·진단·자동화:** [`project-agents-setup`](skills/project-agents-setup/SKILL.md), [`extract-automation`](skills/extract-automation/SKILL.md), [`explain-code`](skills/explain-code/SKILL.md), [`logging`](skills/logging/SKILL.md), [`evidence-logging`](skills/evidence-logging/SKILL.md), [`hypothesis-verification`](skills/hypothesis-verification/SKILL.md), [`state-boundary-safety`](skills/state-boundary-safety/SKILL.md), [`benchmark`](skills/benchmark/SKILL.md), [`ci-debug`](skills/ci-debug/SKILL.md), [`pr-review`](skills/pr-review/SKILL.md), [`analysis-dlt`](skills/analysis-dlt/SKILL.md), [`analysis-pcap`](skills/analysis-pcap/SKILL.md)
 - **협업·CLI 래퍼:** [`github-cli`](skills/github-cli/SKILL.md), [`gitlab-cli`](skills/gitlab-cli/SKILL.md), [`jira-cli`](skills/jira-cli/SKILL.md), [`confluence-cli`](skills/confluence-cli/SKILL.md)
 
 ## 설치 및 관리
