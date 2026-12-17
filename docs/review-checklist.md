@@ -1,13 +1,14 @@
 # 스킬·플레이북 검토 사항 (Review Checklist)
 
-스킬과 플레이북을 추가·수정한 뒤 품질·일관성·일반성·보안을 최종 점검할 때 확인하는 체크리스트다. 작성 기준은 [공용 스킬 작성 원칙](skill-authoring-guide.md)과 [플레이북 작성 원칙](playbook-authoring-guide.md)을 따른다.
+스킬과 플레이북을 추가·수정한 뒤 품질·일관성·일반성·보안을 최종 점검할 때 확인하는 체크리스트다. 작성 기준은 [공용 스킬 작성 원칙](skill-authoring-guide.md), [원칙형 스킬 작성 원칙](principle-skill-guide.md), [`description` 작성 원칙](description-guide.md), [플레이북 작성 원칙](playbook-authoring-guide.md)을 따른다.
 
 ## 1. 구조·일관성·트리거
 
 - [ ] 독립 스킬의 폴더명과 frontmatter `name`이 소문자 `kebab-case`로 일치한다.
-- [ ] `description`에 언제·어떤 입력/상황에서 호출할지 명확히 적혀 있어 다른 스킬과 트리거가 겹치거나 누락되지 않는다.
+- [ ] `description`이 두 문장 이내의 트리거 중심으로 작성되어 있고 본문의 해결책·내부 규칙을 복제하지 않는다.
+- [ ] 원칙형 스킬은 `목적 한 줄 → 원칙 설명 → 확인 기준 → Reply` 흐름을 따르며 특정 구현·자료형 예시에 묶이지 않는다.
 - [ ] 플레이북은 `## 1.`부터 시작하고 `**Reply:**` 마지막 줄이 `실제로 읽고 적용한 서브모듈 스킬 목록과 그로 인해 달라진 선택`으로 통일되어 있다.
-- [ ] `garden-beam/SKILL.md` 섹션 참조 표기(`Non-negotiables`, `Principles`, `Shared Rules`, `Runs & Evidence`)가 일관되고, `## Playbooks` 목록(파일 맨 끝)과 `playbooks/*.md`가 1:1로 일치한다.
+- [ ] `garden-beam/SKILL.md` 섹션 참조 표기(`Non-negotiables`, `Principles`, `Shared Rules`)가 일관되고, `## Playbooks` 목록(파일 맨 끝)과 `playbooks/*.md`가 1:1로 일치한다.
 - [ ] 불필요한 영문 병기·직역투 없이 검색·매칭에 필요한 기술 용어만 남겼다.
 
 ## 2. 중복·과부하·일반성

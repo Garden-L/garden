@@ -47,7 +47,7 @@
 
 ## 6. 실제 표면 검증
 
-기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증하고 [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 검증 게이트와 `Runs & Evidence`를 따른다.
+기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증하고 [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 검증 게이트와 실행 기록 및 증거 보존 규율을 따른다.
 
 - 파서·직렬화·정규화·불변식처럼 입력 도메인 전체 검증이 유리하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md)을 함께 사용한다.
 - 최종 상태에서 관련 기존 테스트 스위트 전체를 실행해 회귀가 없음을 확인한다. 불충분한 표면("컴파일됨", 과도한 mock·모의 데이터만 통과 등)은 통과로 취급하지 않는다.

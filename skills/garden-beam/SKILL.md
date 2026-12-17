@@ -1,6 +1,6 @@
 ---
 name: garden-beam
-description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사양·조사·기능개발·버그수정·리팩토링을 수행하는 에이전트 공용 오케스트레이터. Codex($garden-beam), Claude Code(/garden-beam), Antigravity, Gemini CLI, Cursor 등 어떤 코딩 에이전트에서도 사용할 수 있다.
+description: 사양·조사·기능개발·버그수정·리팩토링 작업을 플레이북과 관련 스킬로 조합해 단계별로 수행할 때 사용한다.
 ---
 
 # GARDEN-BEAM
@@ -16,11 +16,7 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - **고위험·비가역 작업 전 승인:** 되돌릴 수 있는 탐색·테스트·로컬 코드 정리는 묻지 않고 진행하되, 강제 푸시·배포·데이터 삭제·외부 메시지 발송·범위가 모호한 큰 변경 전에는 멈추고 확인한다. 잘못된 전제나 불필요한 복잡도가 보이면 동조하지 말고 근거와 함께 거절 또는 대안을 제시한다.
 - **비밀값 마스킹:** 모든 로그·캡처·응답에서 비밀값·인증 정보는 `<REDACTED>`로 마스킹한다.
 - **목표·범위·단계 추적:** 첫 메시지, 서브에이전트 지시, 최종 보고에서 사용자의 목표와 최소 변경 범위를 먼저 짚는다. 플레이북 실행 시 해당 `playbooks/<title>.md`의 단계를 할 일 목록에 먼저 등록한다.
-- **실행 기록 및 증거 보존:** `## Runs & Evidence` 기준에 따라 실행 기록과 증거를 남기고 Git 추적에서 제외한다(읽기 전용 `investigation`은 로그를 남길 때만 생성).
-
-## Runs & Evidence
-
-- **저장 경로 및 원칙:** `garden-beam` 작업의 실행 기록과 결과 파일은 작업 대상 프로젝트 루트의 `docs/garden-beam/runs/<YYYY-MM-DD>-<task-slug>/`(또는 지정 경로)에 둔다. 결과 파일은 한 폴더에 평면으로 쌓지 말고 `summary.md` 요약 표를 진입점으로 `evidence/<대주제>/` 아래에 구조화해 정리하며, 파일명·`.png` 저장 조건·비밀값 마스킹·Git 로컬 제외 절차는 [evidence-logging](../evidence-logging/SKILL.md)를 따른다.
+- **[work-records](../work-records/SKILL.md).** 빌드·테스트·재현 등 작업 결과물과 실행 로그를 남길 때 적용한다. 실제 파일로 저장해 추적 가능하게 정리하고, Git 추적에서는 제외한다.
 
 ## Principles
 
@@ -30,12 +26,12 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 
 - **[audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md).** 낯선 코드나 변경 영향 범위를 파악할 때 적용한다. 코드의 암묵적 가정·보장·의존성을 먼저 매핑하고, 구조를 모른 채 추측으로 수정하지 않는다.
 - **[hypothesis-verification](../hypothesis-verification/SKILL.md).** 동작·결함 원인을 판정할 때 적용한다. 상·하류 연결 경로 추적과 실제 진입점 테스트로 실증·반증하고, 단일 파일이나 diff 조각만 보고 단정하지 않는다.
-- **[state-boundary-safety](../state-boundary-safety/SKILL.md).** 비동기·캐시·세션·설정·외부 서비스처럼 상태가 준비·만료·복구되는 흐름을 다룰 때 적용한다. 상태 경계마다 의도한 동작을 분명히 정하고, 준비 전·만료 상태를 유효 값이나 장애와 섞지 않는다.
+- **[principle-state-boundary-safety](../principle-state-boundary-safety/SKILL.md).** 비동기·캐시·세션·설정·외부 서비스처럼 상태가 준비·만료·복구되는 흐름을 다룰 때 적용한다. 상태 경계마다 의도한 동작을 분명히 정하고, 준비 전·만료 상태를 유효 값이나 장애와 섞지 않는다.
 
 ### 구현·규칙
 
 - **[logging](../logging/SKILL.md).** 코드에 로그를 추가·수정·정리할 때 적용한다. 추적 가능한 실행 근거를 남기고, 민감 정보 노출이나 무분별한 디버그 로그를 방치하지 않는다.
-- **Build the Lever** ([extract-automation](../extract-automation/SKILL.md)). 반복 작업이나 비표준 빌드·테스트 진입점을 다룰 때 적용한다. 재사용할 검증·자동화만 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 남기고, 일회성 디버깅 스크립트를 공용 폴더에 쌓지 않는다(`runs/` 사용).
+- **Build the Lever** ([extract-automation](../extract-automation/SKILL.md)). 반복 작업이나 비표준 빌드·테스트 진입점을 다룰 때 적용한다. 재사용할 검증·자동화만 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 남기고, 일회성 디버깅 스크립트를 공용 폴더에 쌓지 않는다(`docs/works/` 사용).
 - **Encode Lessons in Structure.** 같은 실수나 지시가 두 번 이상 반복될 때 적용한다. 프로젝트의 린트·타입 제약·CI 체크·스크립트로 재발을 막고, 문서에 주의 문구만 덧붙여 두지 않는다.
 - **[mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md).** 글만으로 파악하기 어려운 호출 흐름·의존성 변화(Before/After)·상태 전이를 설명할 때 적용한다. 검증된 다이어그램(`render_mermaid.sh` 또는 직접 점검)으로 구조를 명확히 전달하고, 문법 오류나 불필요한 장식 다이어그램을 남기지 않는다.
 - **커밋 컨벤션 준수.** 커밋을 새로 작성할 때 적용한다. 대상 프로젝트의 기존 규약(`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`, 없으면 최근 `git log -n 10 --oneline`)에 맞추고, 임의의 커밋 형식을 섞지 않는다.
@@ -64,7 +60,7 @@ description: 플레이북과 서브모듈 오픈소스 스킬을 조합해 사�
 - 군더더기 없이 짧고 명확한 문장으로 쓴다.
 - 모든 주장에는 실제 실행 결과 또는 관측한 파일 근거를 붙인다. 추측은 추측으로 표시한다.
 - 사용자가 직접 확인할 필요 없이 에이전트가 실행해 볼 수 있는 검증은 먼저 실행해 결과를 보고한다.
-- 생성·수정한 결과 파일과 실행 증거(`summary.md`, `evidence/<대주제>/` 등)는 역할·대주제별로 구조화해 경로와 함께 보고한다.
+- 생성·수정한 결과 파일과 실행 기록(`summary.md`, 로그·산출물 등)은 경로와 함께 간결하게 보고한다.
 
 ## Submodules
 

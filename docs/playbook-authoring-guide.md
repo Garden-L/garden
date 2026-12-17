@@ -9,8 +9,8 @@
 
 ## 2. 공통 규율 위임과 표기
 
-1. **중복 금지:** Git·Worktree, TDD 선택, 완료 전 실행 검증, 증거(`runs/`·`evidence/`), Mermaid 원칙 등 [`skills/garden-beam/SKILL.md`](../skills/garden-beam/SKILL.md)의 공통 규율은 플레이북에 다시 쓰지 않는다.
-2. **섹션 참조 통일:** `[SKILL.md](../SKILL.md) <섹션명>` 형태로 적고, 섹션명은 원제(`Non-negotiables`, `Principles`, `Shared Rules`, `Runs & Evidence`)를 그대로 사용한다.
+1. **중복 금지:** Git·Worktree, TDD 선택, 완료 전 실행 검증, 작업 기록(`docs/works/`), Mermaid 원칙 등 [`skills/garden-beam/SKILL.md`](../skills/garden-beam/SKILL.md)의 공통 규율은 플레이북에 다시 쓰지 않는다.
+2. **섹션 참조 통일:** `[SKILL.md](../SKILL.md) <섹션명>` 형태로 적고, 섹션명은 원제(`Non-negotiables`, `Principles`, `Shared Rules`)를 그대로 사용한다.
 3. **용어 병기 절제:** 스킬·검색 매칭에 필요한 기술 용어만 영문을 병기하고, 불필요한 영문 병기와 직역투는 피한다.
 4. **과다 나열 방지:** 선택적 서브모듈 링크가 길어지면 용도별 한 줄 그룹핑으로 압축해 컨텍스트 부담을 줄인다.
 

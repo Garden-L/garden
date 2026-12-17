@@ -43,6 +43,7 @@
 - 시스템 전반의 구조 재편·기술 부채 해체가 필요하면 [architecture-optimization](../../wondelai-skills/architecture-optimization/SKILL.md), [system-design](../../wondelai-skills/system-design/SKILL.md), [remove-technical-debt](../../wondelai-skills/remove-technical-debt/SKILL.md) 중 필요한 스킬만 선택적으로 참고한다.
 - 도메인 상태·규칙이 조건문으로 흩어져 있다면 [domain-modeling](../../mattpocock-skills/skills/engineering/domain-modeling/SKILL.md) 또는 [type-system-patterns](../../refactoring-skills/skills/type-system-patterns/SKILL.md)를 참고한다.
 - 패턴·DI 보완은 해당 영역만 선택적으로 참고한다: 아키텍처([architectural-patterns](../../refactoring-skills/skills/architectural-patterns/SKILL.md)), 생성·구조([design-patterns-creational-structural](../../refactoring-skills/skills/design-patterns-creational-structural/SKILL.md)), 행위([design-patterns-behavioral](../../refactoring-skills/skills/design-patterns-behavioral/SKILL.md)), DI([dependency-injection-module-patterns](../../refactoring-skills/skills/dependency-injection-module-patterns/SKILL.md)).
+- **기존 뼈대 고집 금지:** 파일 전체의 흐름·책임 분리가 이미 망가졌다면 기존 코드를 부분 땜질하지 않는다. `## 2`에서 고정한 동작 테스트를 안전망으로 목표 구조대로 새로 작성하고, 교체 후 기존 코드를 삭제하는 계획을 세운다.
 
 ## 5. 더하기 전에 빼기
 
@@ -58,7 +59,7 @@
 
 - **진단된 스멜에 맞는 기법만 선택적으로 읽는다:** 메서드·중복([refactor-composing-methods](../../refactoring-skills/skills/refactor-composing-methods/SKILL.md)), 책임 이동([refactor-moving-features](../../refactoring-skills/skills/refactor-moving-features/SKILL.md)), 데이터 구조([refactor-organizing-data](../../refactoring-skills/skills/refactor-organizing-data/SKILL.md)), 조건문([refactor-simplifying-conditionals](../../refactoring-skills/skills/refactor-simplifying-conditionals/SKILL.md)), 시그니처([refactor-simplifying-method-calls](../../refactoring-skills/skills/refactor-simplifying-method-calls/SKILL.md)), 일반화([refactor-generalization](../../refactoring-skills/skills/refactor-generalization/SKILL.md)), 함수형([refactor-functional-patterns](../../refactoring-skills/skills/refactor-functional-patterns/SKILL.md)).
 - **가독성·점진적 실행:** [code-simplification](../../addyosmani-agent-skills/skills/code-simplification/SKILL.md) 기준으로 중첩·표현을 평탄화하고 고수준→저수준 하향식(Stepdown) 서술 순서로 맞추며, 시선 점프만 늘리는 과도한 쪼개기를 피한다. 작업은 [incremental-implementation](../../addyosmani-agent-skills/skills/incremental-implementation/SKILL.md)의 얇은 슬라이스 리듬으로 진행한다.
-- **API/시그니처 변경 시:** 모든 호출자를 같은 웨이브에서 마이그레이션하고 이전 경로를 즉시 삭제한다. 호환용 임시 래퍼나 구·신 병렬 경로를 남기지 않는다. 이름 변경 후에는 문자열·문서·역참조까지 직접 검색해 확인한다.
+- **API/시그니처 변경 시:** 모든 호출자를 같은 웨이브에서 마이그레이션하고 이전 경로를 즉시 삭제한다. 최종 상태에 호환용 임시 래퍼나 구·신 병렬 경로를 남기지 않는다(전면 교체할 파일은 테스트가 통과하는 한 단위로 통째로 교체해 기존 구조를 정리). 이름 변경 후에는 문자열·문서·역참조까지 직접 검색해 확인한다.
 - **브랜치 분리 및 워크트리 격리:** [SKILL.md](../SKILL.md) `Shared Rules`의 Git·Worktree 규율에 따라 수정 전 `refactor/<slug>` 브랜치부터 분리한다. (여러 파일 그룹을 병렬로 나눌 때만 [refactor](../../refactoring-skills/skills/refactor/SKILL.md)의 파일 격리 매트릭스를 함께 적용한다.)
 
 ## 7. 실제 아티팩트에서 동작 불변 증명
@@ -71,7 +72,7 @@
 
 - [review-solid-clean-code](../../refactoring-skills/skills/review-solid-clean-code/SKILL.md)와 [clean-code](../../wondelai-skills/clean-code/SKILL.md)를 기준으로 SOLID·단순성·읽는 사람의 인지 부하를 점검한다.
 - 보안·회귀 영향 범위가 큰 변경이라면 [differential-review](../../trailofbits-skills/plugins/differential-review/skills/differential-review/SKILL.md)로 diff 위험도를 추가 점검한다.
-- 핵심 지표는 **코드를 읽는 사람의 인지 부하가 실제로 줄었는가**다. diff가 인지 부하를 줄이지 못했거나 불필요한 간접 계층만 늘렸다면 되돌린다.
+- 핵심 지표는 **코드를 읽는 사람의 인지 부하가 실제로 줄었는가**다. `## 3`에서 진단한 핵심 스멜·파편화가 겉모습 정리만 거친 채 남아 있지 않은지 확인하고, 인지 부하를 줄이지 못했거나 불필요한 간접 계층만 늘렸다면 되돌린다.
 
 ## 9. 커밋·리베이스 및 브랜치 마무리
 
