@@ -13,7 +13,7 @@ updated=0
 found=0
 while IFS= read -r submodule_path; do
   [[ "$submodule_path" == skills/* ]] || continue
-  [[ "$submodule_path" != skills/garden-beam && "$submodule_path" != skills/garden-beam/* ]] || continue
+  [[ "$submodule_path" != skills/orchestrator-garden-beam && "$submodule_path" != skills/orchestrator-garden-beam/* ]] || continue
   found=$((found + 1))
   submodule_dir="$repo_root/$submodule_path"
 

@@ -4,8 +4,8 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "$0")/.." && pwd -P)"
 skills_dir="$repo_dir/skills"
 
-# 1. garden-beam 패키지 검증 실행
-bash "$skills_dir/garden-beam/scripts/validate-structure.sh"
+# 1. orchestrator-garden-beam 패키지 검증 실행
+bash "$skills_dir/orchestrator-garden-beam/scripts/validate-structure.sh"
 
 # 2. 독립 스킬(SKILL.md) frontmatter, 상대 경로, 스크립트 실행 권한 검증
 errors=0

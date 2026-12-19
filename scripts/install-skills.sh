@@ -8,7 +8,7 @@ usage() {
   cat <<'EOF'
 Usage: ./scripts/install-skills.sh [--codex] [--claude] [--antigravity] [--gemini] [--cursor] [--all] [--project <dir>]
 
-Symlinks skills/garden-beam and its sibling submodule directories into the selected agent's skills directory
+Symlinks skills/orchestrator-garden-beam and its sibling submodule directories into the selected agent's skills directory
 so relative paths (../<submodule>/.../SKILL.md) resolve in any coding agent.
 EOF
 }
