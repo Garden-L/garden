@@ -9,7 +9,7 @@
 요구사항이 모호하거나 여러 독립 기능이 함께 들어온 경우 구현 전에 범위와 수용 기준을 확정한다.
 
 - 요구사항 탐색·접근 방식 비교가 필요하면 [brainstorming](../../superpowers/skills/brainstorming/SKILL.md) 또는 [spec-driven-development](../../addyosmani-agent-skills/skills/spec-driven-development/SKILL.md)를 읽는다.
-- 설계 판단이 엇갈리거나 엣지 케이스를 끝까지 좁혀야 할 때는 [grill-me](../../mattpocock-skills/skills/productivity/grill-me/SKILL.md)를 사용한다.
+- 설계 판단이 엇갈리거나 엣지 케이스를 끝까지 좁혀야 할 때는 [grilling](../../mattpocock-skills/skills/productivity/grilling/SKILL.md)를 사용한다.
 
 ## 2. 영향 범위 추적 및 구조 설계
 
@@ -47,7 +47,7 @@
 
 ## 6. 실제 표면 검증
 
-기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증하고 [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 검증 게이트와 실행 기록 및 증거 보존 규율을 따른다.
+기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증하고 [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 전 실행 검증과 artifact-work-records 규율을 따른다.
 
 - 파서·직렬화·정규화·불변식처럼 입력 도메인 전체 검증이 유리하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md)을 함께 사용한다.
 - 최종 상태에서 관련 기존 테스트 스위트 전체를 실행해 회귀가 없음을 확인한다. 불충분한 표면("컴파일됨", 과도한 mock·모의 데이터만 통과 등)은 통과로 취급하지 않는다.

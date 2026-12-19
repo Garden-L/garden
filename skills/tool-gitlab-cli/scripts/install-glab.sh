@@ -1,6 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+case "${1:-}" in
+  "") ;;
+  -h|--help)
+    cat <<'EOT'
+Usage:
+  install-glab.sh [-h|--help]
+
+glab이(가) 없으면 설치한다. 이미 있으면 경로와 버전만 출력한다.
+EOT
+    exit 0
+    ;;
+  *) echo "알 수 없는 옵션: $1" >&2; exit 1 ;;
+esac
+
 if ! command -v glab >/dev/null 2>&1 && [[ -x /opt/homebrew/bin/glab ]]; then
   export PATH="/opt/homebrew/bin:$PATH"
 fi

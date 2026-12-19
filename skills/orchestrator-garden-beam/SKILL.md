@@ -9,18 +9,18 @@ description: 사양·조사·기능개발·버그수정·리팩토링 작업을 
 
 ## Non-negotiables
 
-어떤 작업에서도 반드시 지켜야만 하는 규칙입니다.
+어떤 작업에서도 반드시 지켜야 하는 규칙이다.
 
 - **거짓·추측 금지:** 누락된 요구사항, 승인, 테스트 커버리지, 수용 기준을 임의로 지어내지 않는다. 진행할 수 없으면 미결 사항과 멈춘 이유를 명시한다. 서브모듈 스킬은 현재 단계에 필요한 것만 선택적으로 읽고, **실제로 읽고 판단에 영향을 준 스킬**만 답변에 적는다.
 - **완료 전 실행 검증:** 모든 완료·통과 주장은 최신 명령 실행 출력을 확인한 뒤에만 한다(`../superpowers/skills/verification-before-completion/SKILL.md` 기준).
 - **고위험·비가역 작업 전 승인:** 되돌릴 수 있는 탐색·테스트·로컬 코드 정리는 묻지 않고 진행하되, 강제 푸시·배포·데이터 삭제·외부 메시지 발송·범위가 모호한 큰 변경 전에는 멈추고 확인한다. 잘못된 전제나 불필요한 복잡도가 보이면 동조하지 말고 근거와 함께 거절 또는 대안을 제시한다.
 - **비밀값 마스킹:** 모든 로그·캡처·응답에서 비밀값·인증 정보는 `<REDACTED>`로 마스킹한다.
 - **목표·범위·단계 추적:** 첫 메시지, 서브에이전트 지시, 최종 보고에서 사용자의 목표와 최소 변경 범위를 먼저 짚는다. 플레이북 실행 시 해당 `playbooks/<title>.md`의 단계를 할 일 목록에 먼저 등록한다.
-- **[artifact-work-records](../artifact-work-records/SKILL.md).** 모든 작업은 파일로 저장해 추적 가능하게 정리하고, Git 추적에서는 제외한다.
+- **[artifact-work-records](../artifact-work-records/SKILL.md).** 빌드·테스트·재현·조사처럼 실행 로그나 산출물이 남는 작업은 파일로 저장해 추적 가능하게 정리하고, Git 추적에서는 제외한다. 파일을 읽거나 명령을 실행하지 않는 단순 질의응답은 제외한다.
 
 ## Principles
 
-원칙들을 읽으세요. 각 항목에는 적용 시점이 명시되어 있으며, 필요할 때 자유롭게 적용하되 자세한 기준은 표시된 경로의 문서를 열어 확인하세요.
+각 원칙에는 적용 시점이 적혀 있다. 필요할 때 적용하고, 자세한 기준은 표시된 경로의 문서를 열어 확인한다.
 
 ### 설계·판단
 
@@ -68,12 +68,12 @@ description: 사양·조사·기능개발·버그수정·리팩토링 작업을 
 
 - `../refactoring-skills/skills/<name>/SKILL.md` — 코드 스멜 탐지, 의사결정 매트릭스, 리팩토링 기법 7종, GoF/아키텍처 패턴, 언어별 리뷰, SOLID/테스트 패턴
 - `../wondelai-skills/<name>/SKILL.md` — 테스트 없는 레거시 코드 안전망(`working-with-legacy-code`), 명명된 리팩토링(`refactoring-patterns`), 기술 부채 상환(`remove-technical-debt`), 클린 코드(`clean-code`)
-- `../mattpocock-skills/skills/<category>/<name>/SKILL.md` — 깊은 모듈 설계(`engineering/codebase-design`), 아키텍처 심화 탐색(`engineering/improve-codebase-architecture`), 도메인 모델링(`engineering/domain-modeling`), TDD(`engineering/tdd`), 요구사항·설계 쟁점 점검(`productivity/grill-me`)
+- `../mattpocock-skills/skills/<category>/<name>/SKILL.md` — 깊은 모듈 설계(`engineering/codebase-design`), 도메인 모델링(`engineering/domain-modeling`), TDD(`engineering/tdd`), 요구사항·설계 쟁점 점검(`productivity/grilling`)
 - `../addyosmani-agent-skills/skills/<name>/SKILL.md` — 가독성 단순화(`code-simplification`), 점진적 슬라이스 구현(`incremental-implementation`), 제거 및 마이그레이션(`deprecation-and-migration`)
 - `../superpowers/skills/<name>/SKILL.md` — 완료 검증 게이트(`verification-before-completion`), TDD 규율(`test-driven-development`), worktree 격리(`using-git-worktrees`), 체계적 디버깅(`systematic-debugging`)
 - `../trailofbits-skills/plugins/<plugin>/skills/<name>/SKILL.md` — 속성 기반 테스트(`property-based-testing`), 변경분 보안·회귀 분석(`differential-review`), 낯선 코드 컨텍스트 파악(`audit-context-building`)
 - `../document-specialist-skill/SKILL.md` — IEEE 830 SRS, PRD, SDD(arc42), OpenAPI, 문서 감사 및 역공학
-- `../agentic-sdlc-kit/skills/<name>/SKILL.md` — ISO/IEC/IEEE 29148 · EARS 요구사항 엔지니어링(`requirements-engineering`), 인수 검증(`acceptance-verification`), 상세 설계(`detailed-design`)
+- `../agentic-sdlc-kit/skills/<name>/SKILL.md` — ISO/IEC/IEEE 29148 · EARS 요구사항 엔지니어링(`requirements-engineering`), 상세 설계(`detailed-design`)
 - `../mermaid-diagram-skill/SKILL.md` — 개념 기반 Mermaid 다이어그램 설계, 문법 함정 방지 및 렌더링 검증
 
 ## Playbooks

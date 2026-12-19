@@ -50,11 +50,17 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+conflicts=0
 for target_root in "${targets[@]}"; do
   mkdir -p "$target_root"
   for entry in "$skills_src"/*; do
     [[ -d "$entry" ]] || continue
     name="$(basename "$entry")"
+    if [[ -e "$target_root/$name" && ! -L "$target_root/$name" ]]; then
+      echo "Skipped (not a symlink, left untouched): $target_root/$name" >&2
+      conflicts=$((conflicts + 1))
+      continue
+    fi
     ln -sfn "$entry" "$target_root/$name"
   done
   for link in "$target_root"/*; do
@@ -67,3 +73,8 @@ for target_root in "${targets[@]}"; do
   done
   echo "Linked skills/* -> $target_root"
 done
+
+if (( conflicts > 0 )); then
+  echo "$conflicts skill(s) were not linked. Move the existing files or directories and run again." >&2
+  exit 1
+fi

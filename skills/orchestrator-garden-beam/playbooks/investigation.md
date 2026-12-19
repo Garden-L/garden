@@ -14,7 +14,7 @@
 - **코드 로직·동작 원리 이해:** [workflow-explain-code](../../workflow-explain-code/SKILL.md)로 진입점→호출 체인, 예외 경로, 연관 테스트·호출자, 부수효과를 파악한다.
 - **낯선 코드·아키텍처·가정 파악:** [audit-context-building](../../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md)으로 함수·모듈별 가정, 보장, 외부 의존성을 매핑한다.
 - **장애·회귀·성능 원인 추적:** [diagnosing-bugs](../../mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md)를 따라 재현 신호와 런타임 근거로 가설을 좁힌다.
-- **구조적 병목·기술 부채 조사:** [improve-codebase-architecture](../../mattpocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md)와 [detect-code-smells](../../refactoring-skills/skills/detect-code-smells/SKILL.md)로 얕은 모듈·스멜·결합도를 식별한다.
+- **구조적 병목·기술 부채 조사:** [codebase-design](../../mattpocock-skills/skills/engineering/codebase-design/SKILL.md)와 [detect-code-smells](../../refactoring-skills/skills/detect-code-smells/SKILL.md)로 얕은 모듈·스멜·결합도를 식별한다.
 
 ## 3. 사실·추론 구분, 중단 기준 및 다음 단계 인계
 

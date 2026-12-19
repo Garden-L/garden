@@ -7,7 +7,7 @@
 - 원본 자료, 적용 버전(리비전), 작성 목적, 대상 시스템 경계, 기존 산출물을 먼저 확인한다.
 - 원본에서 **의무, 설명, 제약, 미결 사항**을 구분한다.
 - 구현된 코드가 있더라도 **구현 코드를 요구사항의 근거로 삼거나 코드에 맞춰 요구사항을 지어내지 않는다.**
-- 모호하거나 충돌하는 요구사항이 있으면 [grill-me](../../mattpocock-skills/skills/productivity/grill-me/SKILL.md)로 쟁점을 좁히되, 권한 없는 결정을 임의로 확정하지 않는다.
+- 모호하거나 충돌하는 요구사항이 있으면 [grilling](../../mattpocock-skills/skills/productivity/grilling/SKILL.md)로 쟁점을 좁히되, 권한 없는 결정을 임의로 확정하지 않는다.
 
 ## 2. 요구사항 명세서(SRS) 작성
 
@@ -21,7 +21,7 @@
 
 ## 3. 시험 명세서(STS) 작성
 
-- [acceptance-verification](../../agentic-sdlc-kit/skills/acceptance-verification/SKILL.md)과 [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)(불변식·도메인 전체 검증이 필요하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md))을 참고해 요구사항별 관찰 가능한 통과 기준과 시험 사례를 작성한다.
+- [testing-patterns](../../refactoring-skills/skills/testing-patterns/SKILL.md)(불변식·도메인 전체 검증이 필요하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md))을 참고해 요구사항별 관찰 가능한 통과 기준과 시험 사례를 작성한다.
 - **필수 규율:**
   - 요구사항마다 통과(Pass/Fail) 여부를 따로 판정할 수 있도록 시험 사례와 요구사항 ID를 연결한다.
   - SRS 흐름도의 각 분기·예외 경로가 STS 시험 사례(또는 시험 공백)로 빠짐없이 이어지는지 확인한다.
