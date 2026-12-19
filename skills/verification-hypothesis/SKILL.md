@@ -1,5 +1,5 @@
 ---
-name: hypothesis-verification
+name: verification-hypothesis
 description: 버그 수정, 원인 조사, 기능 설계, PR/MR 리뷰 중 단일 파일만 보고 "이 문제가 발생할 수 있다"고 추측하지 않고, 실제 진입점 테스트와 상·하류 역추적으로 가설의 도달 가능성과 발현 여부를 실증·반증할 때 사용한다.
 ---
 

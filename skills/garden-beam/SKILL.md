@@ -25,7 +25,7 @@ description: 사양·조사·기능개발·버그수정·리팩토링 작업을 
 ### 설계·판단
 
 - **[audit-context-building](../trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md).** 낯선 코드나 변경 영향 범위를 파악할 때 적용한다. 코드의 암묵적 가정·보장·의존성을 먼저 매핑하고, 구조를 모른 채 추측으로 수정하지 않는다.
-- **[hypothesis-verification](../hypothesis-verification/SKILL.md).** 동작·결함 원인을 판정할 때 적용한다. 상·하류 연결 경로 추적과 실제 진입점 테스트로 실증·반증하고, 단일 파일이나 diff 조각만 보고 단정하지 않는다.
+- **[verification-hypothesis](../verification-hypothesis/SKILL.md).** 동작·결함 원인을 판정할 때 적용한다. 상·하류 연결 경로 추적과 실제 진입점 테스트로 실증·반증하고, 단일 파일이나 diff 조각만 보고 단정하지 않는다.
 - **[principle-state-boundary-safety](../principle-state-boundary-safety/SKILL.md).** 비동기·캐시·세션·설정·외부 서비스처럼 상태가 준비·만료·복구되는 흐름을 다룰 때 적용한다. 상태 경계마다 의도한 동작을 분명히 정하고, 준비 전·만료 상태를 유효 값이나 장애와 섞지 않는다.
 
 ### 구현·규칙

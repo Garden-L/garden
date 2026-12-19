@@ -1,6 +1,6 @@
 # 플레이북 작성 원칙
 
-`skills/garden-beam/playbooks/<title>.md` 아래에 `garden-beam` 플레이북을 작성·수정할 때 따르는 기준이다. 최종 점검은 [검토 체크리스트](review-checklist.md)로 수행한다.
+`skills/garden-beam/playbooks/<title>.md` 아래에 `garden-beam` 플레이북을 작성·수정할 때 따르는 기준이다. 최종 점검은 [스킬 작성 원칙 - 최종 검토 체크리스트](skill-authoring-guide.md#5-최종-검토-체크리스트)로 수행한다.
 
 ## 1. 배치 기준
 

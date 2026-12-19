@@ -15,7 +15,7 @@
 런타임 근거로 단일 원인 메커니즘을 확정하기 전에는 수정 코드를 쓰지 않는다.
 
 - 영향 하위 시스템 추적과 `git log`/`git bisect` 회귀 이력을 바탕으로 후보 가설을 세우고, [systematic-debugging](../../superpowers/skills/systematic-debugging/SKILL.md)·[debugging-and-error-recovery](../../addyosmani-agent-skills/skills/debugging-and-error-recovery/SKILL.md)를 따라 **매 단계 남은 문제 공간을 가장 크게 절반으로 자르는 검증**으로 가설을 소거한다. (여러 단계·분기·비동기 경로를 타는 버그면 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙으로 장애 발생 흐름을 도식화해 원인 지점을 특정한다.)
-- **테스트 기반 가설 검증:** 단일 파일만 보고 가능성을 추론하지 않는다. 의심 경로와 상류 가드는 [hypothesis-verification](../../hypothesis-verification/SKILL.md) 절차에 따라 실제 진입점 테스트·계측 실행과 상·하류 역추적으로 실증·반증한 뒤에만 후보로 남긴다.
+- **테스트 기반 가설 검증:** 단일 파일만 보고 가능성을 추론하지 않는다. 의심 경로와 상류 가드는 [verification-hypothesis](../../verification-hypothesis/SKILL.md) 절차에 따라 실제 진입점 테스트·계측 실행과 상·하류 역추적으로 실증·반증한 뒤에만 후보로 남긴다.
 - 프로그램 상태가 불명확하면 추측하지 말고 임시 계측이나 로그를 추가해 실행 중 상태를 직접 읽는다. 원인을 확정한 뒤 수정 단계에서는 임시 계측 코드를 반드시 제거한다.
 - 최근 변경 회귀가 의심되면 [differential-review](../../trailofbits-skills/plugins/differential-review/skills/differential-review/SKILL.md)로 변경분 위험 지점을 확인한다.
 

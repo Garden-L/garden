@@ -15,7 +15,7 @@
 
 코드를 쓰기 전에 영향 받는 하위 시스템, 기존 패턴, 데이터 형태를 먼저 잡는다.
 
-- 모듈 경계·인터페이스·도메인 모델 설계는 [codebase-design](../../mattpocock-skills/skills/engineering/codebase-design/SKILL.md)와 [domain-modeling](../../mattpocock-skills/skills/engineering/domain-modeling/SKILL.md)을 따른다. (여러 컴포넌트 호출·분기·상태 전이가 얽히면 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙에 따라 **기존 흐름 대비 목표 처리 흐름(Before/After)**을 도식화하고, 기존 코드의 가드·동작에 대한 설계 가정은 [hypothesis-verification](../../hypothesis-verification/SKILL.md)으로 확인한다.)
+- 모듈 경계·인터페이스·도메인 모델 설계는 [codebase-design](../../mattpocock-skills/skills/engineering/codebase-design/SKILL.md)와 [domain-modeling](../../mattpocock-skills/skills/engineering/domain-modeling/SKILL.md)을 따른다. (여러 컴포넌트 호출·분기·상태 전이가 얽히면 [SKILL.md](../SKILL.md) `Principles`의 Mermaid 원칙에 따라 **기존 흐름 대비 목표 처리 흐름(Before/After)**을 도식화하고, 기존 코드의 가드·동작에 대한 설계 가정은 [verification-hypothesis](../../verification-hypothesis/SKILL.md)으로 확인한다.)
 - 필요 시 해당 영역만 선택적으로 읽는다(낯선 코드 탐색은 [SKILL.md](../SKILL.md) `Principles` 참고):
   - 아키텍처 패턴: [architectural-patterns](../../refactoring-skills/skills/architectural-patterns/SKILL.md)
   - 타입 모델링: [type-system-patterns](../../refactoring-skills/skills/type-system-patterns/SKILL.md)

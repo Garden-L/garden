@@ -14,7 +14,7 @@ AI 코딩 에이전트(Codex, Claude Code, Antigravity, Gemini CLI, Cursor 등)�
 
 ## 공용 스킬 (`skills/`)
 
-- **개발·진단·자동화:** [`project-agents-setup`](skills/project-agents-setup/SKILL.md), [`extract-automation`](skills/extract-automation/SKILL.md), [`explain-code`](skills/explain-code/SKILL.md), [`logging`](skills/logging/SKILL.md), [`work-records`](skills/work-records/SKILL.md), [`hypothesis-verification`](skills/hypothesis-verification/SKILL.md), [`principle-state-boundary-safety`](skills/principle-state-boundary-safety/SKILL.md), [`benchmark`](skills/benchmark/SKILL.md), [`ci-debug`](skills/ci-debug/SKILL.md), [`pr-review`](skills/pr-review/SKILL.md), [`analysis-dlt`](skills/analysis-dlt/SKILL.md), [`analysis-pcap`](skills/analysis-pcap/SKILL.md)
+- **개발·진단·자동화:** [`project-agents-setup`](skills/project-agents-setup/SKILL.md), [`extract-automation`](skills/extract-automation/SKILL.md), [`explain-code`](skills/explain-code/SKILL.md), [`logging`](skills/logging/SKILL.md), [`work-records`](skills/work-records/SKILL.md), [`verification-hypothesis`](skills/verification-hypothesis/SKILL.md), [`principle-state-boundary-safety`](skills/principle-state-boundary-safety/SKILL.md), [`benchmark`](skills/benchmark/SKILL.md), [`ci-debug`](skills/ci-debug/SKILL.md), [`pr-review`](skills/pr-review/SKILL.md), [`analysis-dlt`](skills/analysis-dlt/SKILL.md), [`analysis-pcap`](skills/analysis-pcap/SKILL.md)
 - **협업·CLI 래퍼:** [`github-cli`](skills/github-cli/SKILL.md), [`gitlab-cli`](skills/gitlab-cli/SKILL.md), [`jira-cli`](skills/jira-cli/SKILL.md), [`confluence-cli`](skills/confluence-cli/SKILL.md)
 
 ## 설치 및 관리
@@ -54,8 +54,6 @@ bash scripts/validate-all-skills.sh
 
 ## 작성 원칙 및 검토 문서
 
-- [공용 스킬 작성 원칙](docs/skill-authoring-guide.md)
-- [원칙형 스킬 작성 원칙](docs/principle-skill-guide.md)
-- [`description` 작성 원칙](docs/description-guide.md)
+- [스킬 작성 원칙](docs/skill-authoring-guide.md) (목적 선택, 이름·파일 포맷, `docs/guides/<목적>.md` 연결)
+- [검토 체크리스트](docs/review-checklist.md) (커밋 전 점검 목록)
 - [플레이북 작성 원칙](docs/playbook-authoring-guide.md)
-- [스킬·플레이북 검토 사항](docs/review-checklist.md)
