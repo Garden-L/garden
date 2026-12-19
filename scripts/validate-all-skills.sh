@@ -23,6 +23,9 @@ for skill_dir in "$skills_dir"/*; do
   elif [[ ! -e "$skill_dir/.git" && "$fm_name" != "$dir_name" ]]; then
     echo "오류: frontmatter name('$fm_name')과 디렉터리명('$dir_name') 불일치 -> ${skill_md#$repo_dir/}" >&2
     errors=$((errors + 1))
+  elif [[ ! -e "$skill_dir/.git" && ! "$dir_name" =~ ^(principle|rule|workflow|verification|tool|artifact|reference|orchestrator)-[a-z0-9-]+$ ]]; then
+    echo "오류: 허용되지 않은 목적 접두사 또는 이름 형식('$dir_name') -> ${skill_md#$repo_dir/}" >&2
+    errors=$((errors + 1))
   fi
   if ! head -n 10 "$skill_md" | grep -q '^description:'; then
     echo "오류: frontmatter 'description:' 누락 -> ${skill_md#$repo_dir/}" >&2

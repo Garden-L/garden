@@ -57,5 +57,13 @@ for target_root in "${targets[@]}"; do
     name="$(basename "$entry")"
     ln -sfn "$entry" "$target_root/$name"
   done
+  for link in "$target_root"/*; do
+    [[ -L "$link" ]] || continue
+    link_target="$(readlink "$link")"
+    if [[ "$link_target" == "$skills_src/"* && ! -e "$link" ]]; then
+      rm "$link"
+      echo "Removed stale symlink: $link"
+    fi
+  done
   echo "Linked skills/* -> $target_root"
 done
