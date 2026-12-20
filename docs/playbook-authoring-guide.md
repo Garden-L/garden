@@ -1,18 +1,18 @@
 # 플레이북 작성 원칙
 
-`skills/orchestrator-garden-beam/playbooks/<title>.md` 아래에 `orchestrator-garden-beam` 플레이북을 작성·수정할 때 따르는 기준이다. 최종 점검은 [스킬 작성 원칙 - 최종 검토 체크리스트](skill-authoring-guide.md#5-최종-검토-체크리스트)로 수행한다.
+`skills/orchestrator-garden-beam/playbooks/<title>.md` 아래에 플레이북을 작성·수정할 때 따르는 기준이다. 최종 점검은 [검토 체크리스트](review-checklist.md)로 한다.
 
 ## 1. 배치 기준
 
-- **플레이북:** 여러 서브모듈 스킬과 `orchestrator-garden-beam` 공통 규율(브랜치 격리, 증거 저장, 완료 전 실행 검증, 승인 게이트)을 한 흐름으로 엮는 다단계 작업
-- **공용 스킬로 분리:** `orchestrator-garden-beam` 규율 없이 단독으로 재사용할 수 있는 도구나 절차는 `skills/<name>/`에 두고 [공용 스킬 작성 원칙](skill-authoring-guide.md)을 따른다.
+- **플레이북:** 여러 서브모듈 스킬과 `orchestrator-garden-beam` 공통 규칙(브랜치 분리, 기록 저장, 완료 전 실행 검증, 승인 절차)을 한 흐름으로 묶는 다단계 작업
+- **공용 스킬로 분리:** `orchestrator-garden-beam` 규칙 없이 혼자 써도 되는 도구나 절차는 `skills/<name>/`에 두고 [스킬 작성 원칙](skill-authoring-guide.md)을 따른다.
 
-## 2. 공통 규율 위임과 표기
+## 2. 공통 규칙 참조와 표기
 
-1. **중복 금지:** Git·Worktree, TDD 선택, 완료 전 실행 검증, 작업 기록(`docs/works/`), Mermaid 원칙 등 [`skills/orchestrator-garden-beam/SKILL.md`](../skills/orchestrator-garden-beam/SKILL.md)의 공통 규율은 플레이북에 다시 쓰지 않는다.
-2. **섹션 참조 통일:** `[SKILL.md](../SKILL.md) <섹션명>` 형태로 적고, 섹션명은 원제(`Non-negotiables`, `Principles`, `Shared Rules`)를 그대로 사용한다.
-3. **용어 병기 절제:** 스킬·검색 매칭에 필요한 기술 용어만 영문을 병기하고, 불필요한 영문 병기와 직역투는 피한다.
-4. **과다 나열 방지:** 선택적 서브모듈 링크가 길어지면 용도별 한 줄 그룹핑으로 압축해 컨텍스트 부담을 줄인다.
+1. **중복 금지:** Git·Worktree, TDD 선택, 완료 전 실행 검증, 작업 기록(`docs/works/`), Mermaid 원칙 등 [`skills/orchestrator-garden-beam/SKILL.md`](../skills/orchestrator-garden-beam/SKILL.md)의 공통 규칙은 플레이북에 다시 적지 않는다.
+2. **섹션 참조 형식:** `[SKILL.md](../SKILL.md) <섹션명>` 형태로 적고, 섹션명은 원문(`Non-negotiables`, `Principles`, `Shared Rules`) 그대로 쓴다.
+3. **영문 병기 절제:** 검색·스킬 매칭에 꼭 필요한 기술 용어만 영문을 붙이고, 직역투 표현을 피한다.
+4. **링크 묶기:** 선택해서 볼 서브모듈 링크가 길어지면 용도별로 한 줄씩 묶어 읽기 부담을 줄인다.
 
 ## 3. 구조·전환·등록 제약
 

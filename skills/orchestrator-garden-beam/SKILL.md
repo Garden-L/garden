@@ -30,7 +30,7 @@ description: 사양·조사·기능개발·버그수정·리팩토링 작업을 
 
 ### 구현·규칙
 
-- **[principle-logging](../principle-logging/SKILL.md).** 코드에 로그를 추가·수정·정리할 때 적용한다. 추적 가능한 실행 근거를 남기고, 민감 정보 노출이나 무분별한 디버그 로그를 방치하지 않는다.
+- **[principle-logging](../principle-logging/SKILL.md).** 코드에 로그를 추가·수정·정리·리뷰할 때 적용한다. 경계마다 추적 가능한 핵심 기록만 남기고, 중복·고빈도 출력과 민감정보 노출을 막는다.
 - **Build the Lever** ([workflow-extract-automation](../workflow-extract-automation/SKILL.md)). 반복 작업이나 비표준 빌드·테스트 진입점을 다룰 때 적용한다. 재사용할 검증·자동화만 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 남기고, 일회성 디버깅 스크립트를 공용 폴더에 쌓지 않는다(`docs/works/` 사용).
 - **Encode Lessons in Structure.** 같은 실수나 지시가 두 번 이상 반복될 때 적용한다. 프로젝트의 린트·타입 제약·CI 체크·스크립트로 재발을 막고, 문서에 주의 문구만 덧붙여 두지 않는다.
 - **[mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md).** 글만으로 파악하기 어려운 호출 흐름·의존성 변화(Before/After)·상태 전이를 설명할 때 적용한다. 검증된 다이어그램(`render_mermaid.sh` 또는 직접 점검)으로 구조를 명확히 전달하고, 문법 오류나 불필요한 장식 다이어그램을 남기지 않는다.
