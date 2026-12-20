@@ -22,7 +22,7 @@ description: 프로젝트 루트에 AGENTS.md가 없으면 Git 추적에서 제�
 저장소 파일을 직접 읽고 검증해 사실만 수집한다.
 
 1. **빌드·테스트·린트·실행 스크립트 경로:**
-   - 표준 설정(`package.json`, `pyproject.toml`, `Cargo.toml` 등)을 먼저 확인하고, 비표준 빌드·테스트 구조이거나 실행 방법이 불분명하면 [workflow-extract-automation](../workflow-extract-automation/SKILL.md)(`## 1`) 순서로 CI·빌드·환경 설정을 역추적해 기본 실행 스크립트부터 확보한다.
+   - 표준 설정(`package.json`, `pyproject.toml`, `Cargo.toml` 등)을 먼저 확인하고, 비표준 빌드·테스트 구조이거나 실행 방법이 불분명하면 [principle-extract-automation](../principle-extract-automation/SKILL.md) 기준에 따라 실제 CI·빌드·환경 설정을 확인해 기본 실행 스크립트부터 확보한다.
    - `AGENTS.md`에 적을 스크립트·명령은 **최소 1회 직접 실행 또는 `--help`/dry-run으로 유효성을 확인한 것만** 남긴다.
 2. **커밋·브랜치 규칙:**
    - `.commitlintrc*`, `.husky/`, PR/이슈 템플릿, `CONTRIBUTING.md`를 먼저 확인하고, 없으면 최근 `git log -n 10 --oneline`으로 실제 커밋 스타일을 파악한다.

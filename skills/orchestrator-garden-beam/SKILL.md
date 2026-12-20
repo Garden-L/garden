@@ -31,7 +31,7 @@ description: 사양·조사·기능개발·버그수정·리팩토링 작업을 
 ### 구현·규칙
 
 - **[principle-logging](../principle-logging/SKILL.md).** 코드에 로그를 추가·수정·정리·리뷰할 때 적용한다. 경계마다 추적 가능한 핵심 기록만 남기고, 중복·고빈도 출력과 민감정보 노출을 막는다.
-- **Build the Lever** ([workflow-extract-automation](../workflow-extract-automation/SKILL.md)). 반복 작업이나 비표준 빌드·테스트 진입점을 다룰 때 적용한다. 재사용할 검증·자동화만 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 남기고, 일회성 디버깅 스크립트를 공용 폴더에 쌓지 않는다(`docs/works/` 사용).
+- **[principle-extract-automation](../principle-extract-automation/SKILL.md).** 반복·결정론적 작업, 비표준 빌드·테스트 진입점, 검증·재현 스크립트가 필요할 때 적용한다. 계속 쓸 스크립트만 공용 경로(`scripts/` 또는 `docs/garden-beam/scripts/`)에 남기고, 일회성 검증·재현 스크립트는 `docs/works/`에 작성해 저장한다.
 - **Encode Lessons in Structure.** 같은 실수나 지시가 두 번 이상 반복될 때 적용한다. 프로젝트의 린트·타입 제약·CI 체크·스크립트로 재발을 막고, 문서에 주의 문구만 덧붙여 두지 않는다.
 - **[mermaid-diagram-skill](../mermaid-diagram-skill/SKILL.md).** 글만으로 파악하기 어려운 호출 흐름·의존성 변화(Before/After)·상태 전이를 설명할 때 적용한다. 검증된 다이어그램(`render_mermaid.sh` 또는 직접 점검)으로 구조를 명확히 전달하고, 문법 오류나 불필요한 장식 다이어그램을 남기지 않는다.
 - **커밋 컨벤션 준수.** 커밋을 새로 작성할 때 적용한다. 대상 프로젝트의 기존 규약(`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.commitlintrc*`, 없으면 최근 `git log -n 10 --oneline`)에 맞추고, 임의의 커밋 형식을 섞지 않는다.
@@ -53,7 +53,7 @@ description: 사양·조사·기능개발·버그수정·리팩토링 작업을 
 
 - **가용 도구와 `skills/` 내 다른 스킬·스크립트를 자유롭게 활용한다:** 현재 에이전트의 내장 도구(파일·검색·쉘·MCP·브라우저 등)는 물론, `skills/` 아래에 있는 다른 스킬(`../<skill>/SKILL.md`)과 그 스킬이 제공하는 스크립트·유틸리티(`../<skill>/scripts/` 등)도 작업 성격에 맞게 자유롭게 읽고 조합해 사용한다.
 - **실제 표면을 여는 도구는 아끼지 않는다:** 브라우저·CLI·API·diff 도구처럼 동작을 직접 확인할 수 있는 수단이 있으면 머리로 추측하지 말고 먼저 실행해 검증 증거를 확보한다.
-- **하네스 무관·도구화 우선:** 특정 에이전트 전용 도구명에 얽매이지 않고 현재 환경에서 가장 편하고 정확한 도구를 고르며(파일 조작·검색은 전용 도구 우선), 불편하거나 반복되는 작업은 `Build the Lever` 원칙대로 스크립트로 만들어 해결한다.
+- **하네스 무관·도구화 우선:** 특정 에이전트 전용 도구명에 얽매이지 않고 현재 환경에서 가장 편하고 정확한 도구를 고르며(파일 조작·검색은 전용 도구 우선), 불편하거나 반복되는 작업은 `principle-extract-automation` 원칙대로 스크립트로 만들어 해결한다.
 
 ## Writing the reply
 

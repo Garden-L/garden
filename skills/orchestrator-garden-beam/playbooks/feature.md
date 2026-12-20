@@ -41,13 +41,13 @@
 
 한 번에 전체를 작성하지 않고 얇은 수직 슬라이스 단위로 구현한다.
 
-- 관련 기존 테스트 스위트·실행 명령을 먼저 찾아 현재 통과 상태(베이스라인)를 확인한다. 비표준 빌드·테스트 구조 때문에 진입점이 불분명하면 구현 전에 [workflow-extract-automation](../../workflow-extract-automation/SKILL.md)으로 CI·빌드 설정을 파악해 기본 빌드·테스트 스크립트부터 확보한다.
+- 관련 기존 테스트 스위트·실행 명령을 먼저 찾아 현재 통과 상태(베이스라인)를 확인한다. 비표준 빌드·테스트 구조 때문에 진입점이 불분명하면 [SKILL.md](../SKILL.md) `Principles`의 `principle-extract-automation`을 따른다.
 - 테스트 우선 루프는 [SKILL.md](../SKILL.md) `Shared Rules`의 TDD 선택 기준을, 슬라이스 단위 구현·테스트·커밋 리듬은 [incremental-implementation](../../addyosmani-agent-skills/skills/incremental-implementation/SKILL.md)을 따른다.
 - 구현 도중 불필요한 복잡도나 깊은 중첩이 생기면 [code-simplification](../../addyosmani-agent-skills/skills/code-simplification/SKILL.md)으로 정리한다.
 
 ## 6. 실제 표면 검증
 
-기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증하고 [SKILL.md](../SKILL.md) `Non-negotiables`의 완료 전 실행 검증과 artifact-work-records 규율을 따른다.
+기능이 실제로 동작하는 표면(테스트 스위트, 빌드, API/CLI/UI 등)에서 직접 검증하고 [SKILL.md](../SKILL.md) `Non-negotiables`를 따른다.
 
 - 파서·직렬화·정규화·불변식처럼 입력 도메인 전체 검증이 유리하면 [property-based-testing](../../trailofbits-skills/plugins/property-based-testing/skills/property-based-testing/SKILL.md)을 함께 사용한다.
 - 최종 상태에서 관련 기존 테스트 스위트 전체를 실행해 회귀가 없음을 확인한다. 불충분한 표면("컴파일됨", 과도한 mock·모의 데이터만 통과 등)은 통과로 취급하지 않는다.
